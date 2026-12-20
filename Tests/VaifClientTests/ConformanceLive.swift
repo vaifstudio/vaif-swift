@@ -102,6 +102,8 @@ final class ConformanceRedirectGuard: NSObject, URLSessionTaskDelegate, Sendable
         else { org = try await call("POST", "/orgs", ["name": .string("SDK Swift \(stamp)")]) }
         let project = try await call("POST", "/projects", ["orgId": org["id"]!, "name": .string("SDK Swift \(stamp)")])
         let projectId = try #require(project["project"]?["id"]?.stringValue)
+        // New projects require a confirmed email (EX2-a, 11/01/2026): the cases sign their actors in at sign-up.
+        _ = try await call("PATCH", "/projects/\(Transport.escape(projectId))/auth/settings", ["requireEmailVerification": false])
         let table = "sdk_notes_\(stamp)"
         let ownerRule = try #require(definition["table"]?["ownerRule"]?.stringValue)
         let columns = try #require(definition["table"]?["columns"]?.stringValue)

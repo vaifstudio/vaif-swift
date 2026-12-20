@@ -14,6 +14,30 @@ import Testing
         #expect(local.baseURL.absoluteString == "http://localhost:3000")
     }
 
+    /// The API takes a server sign-in key from any caller without an Origin and
+    /// trusts the end user's address it names: built into an app, anyone could
+    /// pick their own rate-limit bucket. The key is never repeated.
+    @Test func refusesAServerSignInKeyBeforeAnyRequestWithoutRepeatingIt() throws {
+        let stub = Stub { _, _ in .json(200, ["ok": true]) }
+        let digits = String(repeating: "0123456789abcdef", count: 3)
+        for key in ["vk_sgn_" + digits, " vk_sgn_" + digits] {
+            let error = #expect(throws: VaifError.self) {
+                try VaifClient(projectId: testProject, apiKey: key, baseURL: stub.baseURL, sessionStore: MemorySessionStore(),
+                               magicLinkStore: MemoryMagicLinkStore(), urlSession: MockURLProtocol.session)
+            }
+            #expect(error?.kind == .invalidArgument)
+            #expect(error?.message == "apiKey is a server sign-in key (vk_sgn_). Keep it on your server, with the VAIF Go, " +
+                    "Python, Java or C# SDK; this SDK takes the project's publishable key (vk_pub_).")
+            #expect(error.map { "\($0)" }?.contains(digits) == false)
+        }
+        #expect(stub.requests.isEmpty)
+        // Publishable and service keys are unchanged.
+        for key in ["vk_pub_" + digits, "vk_srv_" + digits] {
+            _ = try VaifClient(projectId: testProject, apiKey: key, baseURL: stub.baseURL, sessionStore: MemorySessionStore(),
+                               magicLinkStore: MemoryMagicLinkStore(), urlSession: MockURLProtocol.session)
+        }
+    }
+
     /// Plain http would send the project key and bearer token in cleartext.
     @Test func baseURLRequiresHTTPSExceptForLoopbackHosts() throws {
         for (base, normalized) in [

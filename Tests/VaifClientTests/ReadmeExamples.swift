@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(UIKit) && !os(watchOS)
+import UIKit
+#endif
 @testable import VaifClient
 
 // The README's code, section by section, compiled with the tests so a renamed
@@ -8,7 +11,7 @@ private struct Todo: Codable, Sendable { let id: String; let title: String; let 
 
 @available(*, deprecated, message: "compile-only README examples")
 private func readmeExamples(userId: String, listId: String, totpCode: String, totpOrBackupCode: String,
-                            tokenFromEmail: String, callbackCode: String, pngData: Data, zipSize: Int) async throws {
+                            callbackCode: String, pngData: Data, zipSize: Int) async throws {
     // Quick start
     let vaif = try VaifClient(projectId: "YOUR_PROJECT_ID", apiKey: "vk_pub_...")
     _ = try await vaif.auth.signIn(email: "ada@example.com", password: "a strong password")
@@ -69,7 +72,6 @@ private func readmeExamples(userId: String, listId: String, totpCode: String, to
     }
     _ = try await vaif.auth.getUser()
     try await vaif.auth.requestPasswordReset(email: "ada@example.com")
-    try await vaif.auth.resetPassword(token: tokenFromEmail, newPassword: "a new strong password")
     try await vaif.auth.signOut()
 
     // MFA
@@ -80,10 +82,46 @@ private func readmeExamples(userId: String, listId: String, totpCode: String, to
     try await vaif.auth.disableMFA(code: totpOrBackupCode)
 
     // OAuth
-    let start = try await vaif.auth.getOAuthSignInURL(provider: "google", redirectURL: "myapp://callback")
+    let start = try await vaif.auth.getOAuthSignInURL(provider: "google", redirectURL: "com.example.app://callback")
     _ = (start.url, start.state)
     let result: SignInResult = try await vaif.auth.exchangeOAuthCode(code: callbackCode, codeVerifier: start.codeVerifier)
     _ = result
+
+    // Magic links
+    func showOtherDeviceScreen(heading: String, body: String, button: String) { _ = (heading, body, button) }
+    let magic = try await vaif.auth.sendMagicLink(email: "ada@example.com",
+                                                  redirectURL: "https://app.example.com/auth/magic")
+    _ = (magic.flowId, magic.expiresIn)
+    func handleIncoming(_ url: URL) async {
+        do {
+            switch try await vaif.auth.exchangeMagicLink(url) {
+            case nil:
+                break
+            case .session(let session)?:
+                print("signed in as", session.user?.email ?? "")
+            case .mfaRequired(let challengeToken)?:
+                try await vaif.auth.verifyMFA(challengeToken: challengeToken, code: totpCode)
+            case .continueInBrowser(let page)?:
+                #if canImport(UIKit) && !os(watchOS)
+                await UIApplication.shared.open(page)
+                #else
+                _ = page
+                #endif
+            }
+        } catch let error as VaifError where error.isMagicLinkOtherDevice {
+            showOtherDeviceScreen(heading: MagicLink.otherDeviceMessage,
+                                  body: MagicLink.otherDeviceBody,
+                                  button: MagicLink.otherDeviceAction)
+        } catch {
+            print(error)
+        }
+    }
+    await handleIncoming(URL(string: "https://app.example.com/auth/magic")!)
+    let codeResult: SignInResult = try await vaif.auth.verifyMagicLinkCode("123456")
+    _ = codeResult
+    _ = try VaifClient(projectId: "YOUR_PROJECT_ID", apiKey: "vk_pub_...", magicLinkStore: MemoryMagicLinkStore())
+    _ = KeychainMagicLinkStore(projectId: "YOUR_PROJECT_ID", useDataProtectionKeychain: true)
+    _ = (MagicLink.lifetime, MagicLink.maxPending, MagicLink.storageUnavailableCode, MagicLink.storageUnavailableMessage)
 
     // Accounts and projects
     _ = VaifError(kind: .invalidArgument, message: "", code: "CONSOLE_ONLY").isConsoleOnly

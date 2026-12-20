@@ -32,7 +32,9 @@ public final class VaifClient: Sendable {
     ///     throw `CONSOLE_ONLY` (accounts are created and reset in the console)
     ///     and data queries throw `PROJECT_ID_REQUIRED`.
     ///   - apiKey: A project API key, sent as `x-vaif-key`. Use `vk_pub_` keys
-    ///     in apps; `vk_srv_` keys bypass row-level security.
+    ///     in apps; `vk_srv_` keys bypass row-level security. A server sign-in
+    ///     key (`vk_sgn_`) is refused: it belongs on a server, with the VAIF
+    ///     Go, Python, Java or C# SDK, which names each end user's address.
     ///   - baseURL: API origin; https required, http accepted only for localhost, 127.0.0.1 and ::1.
     ///   - timeout: Hard limit per HTTP attempt, in seconds.
     ///   - retry: Retry policy for transient failures.
@@ -47,6 +49,10 @@ public final class VaifClient: Sendable {
     ///     (which is saved). Every client for the same project and API shares
     ///     the stored session: in a server, or any process that acts for more
     ///     than one user, pass `MemorySessionStore()` to each client.
+    ///   - magicLinkStore: Where magic-link verifiers wait for their link. nil
+    ///     (the default) uses `KeychainMagicLinkStore(projectId:baseURL:)`
+    ///     for a client with `projectId`; pass `MemoryMagicLinkStore()` to keep
+    ///     them in memory only.
     ///   - urlSession: The `URLSession` to use (cookies are never handled by it).
     public init(
         projectId: String? = nil,
@@ -57,6 +63,7 @@ public final class VaifClient: Sendable {
         headers: [String: String] = [:],
         session: Session? = nil,
         sessionStore: (any SessionStore)? = nil,
+        magicLinkStore: (any MagicLinkStore)? = nil,
         urlSession: URLSession = .shared
     ) throws {
         if let projectId, projectId.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -64,6 +71,15 @@ public final class VaifClient: Sendable {
         }
         guard !apiKey.trimmingCharacters(in: .whitespaces).isEmpty else {
             throw VaifError.invalidArgument("apiKey must not be empty")
+        }
+        // The API takes a server sign-in key from any caller without an Origin,
+        // and trusts the end user's address it names: built into an app, the
+        // key would let anyone pick their own rate-limit bucket. Never repeat it.
+        if apiKey.trimmingCharacters(in: .whitespaces).hasPrefix(serverSignInKeyPrefix) {
+            throw VaifError.invalidArgument(
+                "apiKey is a server sign-in key (vk_sgn_). Keep it on your server, with the VAIF Go, Python, Java or C# SDK; " +
+                "this SDK takes the project's publishable key (vk_pub_)."
+            )
         }
         guard timeout.isFinite, timeout > 0 else {
             throw VaifError.invalidArgument("timeout must be a positive, finite number of seconds")
@@ -74,6 +90,15 @@ public final class VaifClient: Sendable {
             guard bound == owner else {
                 throw VaifError.invalidArgument(
                     "sessionStore is a KeychainSessionStore for \(bound.origin) and \(bound.projectId.map { "project \($0)" } ?? "the platform account"), " +
+                    "but this client is for \(owner.origin) and \(projectId.map { "project \($0)" } ?? "the platform account")"
+                )
+            }
+        }
+        if let keychain = magicLinkStore as? KeychainMagicLinkStore {
+            let owner = SessionOwner(baseURL: normalizedBaseURL, projectId: projectId)
+            guard keychain.owner == owner else {
+                throw VaifError.invalidArgument(
+                    "magicLinkStore is a KeychainMagicLinkStore for \(keychain.owner.origin) and project \(keychain.owner.projectId ?? ""), " +
                     "but this client is for \(owner.origin) and \(projectId.map { "project \($0)" } ?? "the platform account")"
                 )
             }
@@ -89,7 +114,8 @@ public final class VaifClient: Sendable {
         self.projectId = projectId
         self.transport = transport
         let auth = try AuthClient(transport: transport, projectId: projectId, session: session,
-                              store: sessionStore ?? DefaultSessionStore.make(projectId: projectId, baseURL: normalizedBaseURL))
+                              store: sessionStore ?? DefaultSessionStore.make(projectId: projectId, baseURL: normalizedBaseURL),
+                              magicLinkStore: magicLinkStore ?? projectId.map { KeychainMagicLinkStore(projectId: $0, baseURL: normalizedBaseURL) })
         self.auth = auth
         self.storage = StorageClient(transport: transport, auth: auth, projectId: projectId)
         self.functions = FunctionsClient(transport: transport, auth: auth)
@@ -107,6 +133,9 @@ public final class VaifClient: Sendable {
 
 /// Set by the API on every response a function produced, and on no other.
 let functionRunIdHeader = "X-Vaif-Run-Id"
+
+/// The prefix of a project's server sign-in key, which this SDK refuses.
+let serverSignInKeyPrefix = "vk_sgn_"
 
 /// Sends a request as the signed-in user, if any. A 401 on a request that
 /// carried a session token triggers one refresh and one retry: the API

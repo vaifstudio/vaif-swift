@@ -1,15 +1,16 @@
 // Generated from the VAIF Studio API's OpenAPI document. Do not edit by hand.
-// Spec sha256:615e77b7a0789543; 775 operations generated, 168 not generated (see OperationsClient.ungenerated).
+// 909 operations generated, 162 not generated (see OperationsClient.ungenerated); the contract's hash is in generated-contract.txt.
 import Foundation
 
 extension OperationsClient {
-    /// How many operations this file was generated with (775).
-    public static let generatedCount = 775
+    /// How many operations this file was generated with (909).
+    public static let generatedCount = 909
 
     /// Every generated operation, from the API's OpenAPI document.
     public static let all: [String: OperationDescriptor] = {
         var ops: [String: OperationDescriptor] = [:]
-        ops["deleteAiCopilotSessionBySessionId"] = OperationDescriptor(method: "DELETE", path: "/ai/copilot/session/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteAccountExportsByExportId"] = OperationDescriptor(method: "DELETE", path: "/account/exports/{exportId}", pathParameters: ["exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteAiVeramentSessionBySessionId"] = OperationDescriptor(method: "DELETE", path: "/ai/verament/session/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteAlertRulesByRuleId"] = OperationDescriptor(method: "DELETE", path: "/alert-rules/{ruleId}", pathParameters: ["ruleId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteAuthMeLinkedAccountsByProvider"] = OperationDescriptor(method: "DELETE", path: "/auth/me/linked-accounts/{provider}", pathParameters: ["provider"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteAuthSessionsById"] = OperationDescriptor(method: "DELETE", path: "/auth/sessions/{id}", pathParameters: ["id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -20,8 +21,11 @@ extension OperationsClient {
         ops["deleteBucketsByBucketIdFiles"] = OperationDescriptor(method: "DELETE", path: "/buckets/{bucketId}/files", pathParameters: ["bucketId"], requiredQuery: ["key"], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteDatabaseExtensionsProjectByProjectIdByExtensionId"] = OperationDescriptor(method: "DELETE", path: "/database/extensions/project/{projectId}/{extensionId}", pathParameters: ["projectId", "extensionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteDatabaseWrappersProjectByProjectIdByWrapperId"] = OperationDescriptor(method: "DELETE", path: "/database/wrappers/project/{projectId}/{wrapperId}", pathParameters: ["projectId", "wrapperId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteDocumentsByCollectionIndexesByIndexName"] = OperationDescriptor(method: "DELETE", path: "/documents/{collection}/indexes/{indexName}", pathParameters: ["collection", "indexName"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteDocumentsCollectionsByName"] = OperationDescriptor(method: "DELETE", path: "/documents/collections/{name}", pathParameters: ["name"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteFunctionsByFunctionId"] = OperationDescriptor(method: "DELETE", path: "/functions/{functionId}", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteFunctionsByFunctionIdSchedule"] = OperationDescriptor(method: "DELETE", path: "/functions/{functionId}/schedule", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteFunctionsByFunctionIdWebhook"] = OperationDescriptor(method: "DELETE", path: "/functions/{functionId}/webhook", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteFunctionsSecretsBySecretId"] = OperationDescriptor(method: "DELETE", path: "/functions/secrets/{secretId}", pathParameters: ["secretId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteFunctionsTriggersByTriggerId"] = OperationDescriptor(method: "DELETE", path: "/functions/triggers/{triggerId}", pathParameters: ["triggerId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteGeneratedByTableBulk"] = OperationDescriptor(method: "DELETE", path: "/generated/{table}/bulk", pathParameters: ["table"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -31,16 +35,27 @@ extension OperationsClient {
         ops["deleteMongodbByCollectionIndexesByIndexName"] = OperationDescriptor(method: "DELETE", path: "/mongodb/{collection}/indexes/{indexName}", pathParameters: ["collection", "indexName"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteMongodbCollectionsByName"] = OperationDescriptor(method: "DELETE", path: "/mongodb/collections/{name}", pathParameters: ["name"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteOauthOrgByOrgIdProviderByProvider"] = OperationDescriptor(method: "DELETE", path: "/oauth/org/{orgId}/provider/{provider}", pathParameters: ["orgId", "provider"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteOrgsByOrgId"] = OperationDescriptor(method: "DELETE", path: "/orgs/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["deleteOrgsByOrgIdInvitesByInviteId"] = OperationDescriptor(method: "DELETE", path: "/orgs/{orgId}/invites/{inviteId}", pathParameters: ["orgId", "inviteId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteOrgsByOrgIdLeaveRequestsMine"] = OperationDescriptor(method: "DELETE", path: "/orgs/{orgId}/leave-requests/mine", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteOrgsByOrgIdMembersByUserId"] = OperationDescriptor(method: "DELETE", path: "/orgs/{orgId}/members/{userId}", pathParameters: ["orgId", "userId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteOrgsByOrgIdTransfersById"] = OperationDescriptor(method: "DELETE", path: "/orgs/{orgId}/transfers/{id}", pathParameters: ["orgId", "id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdAnalyticsChartsByChartId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/analytics/charts/{chartId}", pathParameters: ["projectId", "chartId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdAnalyticsDashboardsByDashboardId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}/embed", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdAuthEmailSender"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/auth/email-sender", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdAuthEmailTemplatesByKind"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/auth/email-templates/{kind}", pathParameters: ["projectId", "kind"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectIdAuthOauthAppsByProvider"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/auth/oauth-apps/{provider}", pathParameters: ["projectId", "provider"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectIdAuthSessions"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/auth/sessions", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectIdAuthSessionsById"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/auth/sessions/{id}", pathParameters: ["projectId", "id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdAuthUsersExportsByExportId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/auth/users/exports/{exportId}", pathParameters: ["projectId", "exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectIdBranchesByBranchName"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/branches/{branchName}", pathParameters: ["projectId", "branchName"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectIdDatabaseDedicated"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/database/dedicated", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdDatabaseExportsByExportId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/database/exports/{exportId}", pathParameters: ["projectId", "exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdDocumentsByCollectionIndexesByIndexName"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/documents/{collection}/indexes/{indexName}", pathParameters: ["projectId", "collection", "indexName"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdDocumentsCollectionsByName"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/documents/collections/{name}", pathParameters: ["projectId", "name"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteProjectsByProjectIdDocumentsRulesByRuleId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/documents/rules/{ruleId}", pathParameters: ["projectId", "ruleId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectIdEnvVarsByEnvVarId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/env-vars/{envVarId}", pathParameters: ["projectId", "envVarId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectIdEnvironmentsByEnvId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/environments/{envId}", pathParameters: ["projectId", "envId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteProjectsByProjectIdEnvironmentsByEnvIdDomainsByDomainId"] = OperationDescriptor(method: "DELETE", path: "/projects/{projectId}/environments/{envId}/domains/{domainId}", pathParameters: ["projectId", "envId", "domainId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -61,38 +76,14 @@ extension OperationsClient {
         ops["deleteSsoOrgByOrgIdOutsideMembersAllowByAllowId"] = OperationDescriptor(method: "DELETE", path: "/sso/org/{orgId}/outside-members/allow/{allowId}", pathParameters: ["orgId", "allowId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteSsoOrgByOrgIdSecurityContact"] = OperationDescriptor(method: "DELETE", path: "/sso/org/{orgId}/security-contact", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteStorageBucketsByBucketIdPoliciesByPolicyId"] = OperationDescriptor(method: "DELETE", path: "/storage/buckets/{bucketId}/policies/{policyId}", pathParameters: ["bucketId", "policyId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["deleteStorageObject"] = OperationDescriptor(method: "DELETE", path: "/storage/object", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["deleteTemplatesById"] = OperationDescriptor(method: "DELETE", path: "/templates/{id}", pathParameters: ["id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteV1DataByProjectIdByTableBulk"] = OperationDescriptor(method: "DELETE", path: "/v1/data/{projectId}/{table}/bulk", pathParameters: ["projectId", "table"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["deleteV1DataByProjectIdByTableById"] = OperationDescriptor(method: "DELETE", path: "/v1/data/{projectId}/{table}/{id}", pathParameters: ["projectId", "table", "id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["get"] = OperationDescriptor(method: "GET", path: "/", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAccountExports"] = OperationDescriptor(method: "GET", path: "/account/exports", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAccountExportsByExportId"] = OperationDescriptor(method: "GET", path: "/account/exports/{exportId}", pathParameters: ["exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getActivationOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/activation/org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotAutocomplete"] = OperationDescriptor(method: "GET", path: "/ai/copilot/autocomplete", pathParameters: [], requiredQuery: ["projectId"], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotContextSummaryByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/context-summary/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotCreditStatusByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/credit-status/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotDeployByDeployId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/deploy/{deployId}", pathParameters: ["deployId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotDeployHistoryByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/deploy/history/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotExecutionByExecutionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/execution/{executionId}", pathParameters: ["executionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotExecutionsBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/executions/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotGitBranchesBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/git/branches/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotGitFilesBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/git/files/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotGitLogBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/git/log/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotGitStatusBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/git/status/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotJobByJobId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/job/{jobId}", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotManifestByManifestId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/manifest/{manifestId}", pathParameters: ["manifestId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotMetricsByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/metrics/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotMetricsOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/metrics/org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotModelsByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/models/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotSessionBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/session/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotSessionBySessionIdEditorFiles"] = OperationDescriptor(method: "GET", path: "/ai/copilot/session/{sessionId}/editor-files", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotSessionBySessionIdWorkspaceExport"] = OperationDescriptor(method: "GET", path: "/ai/copilot/session/{sessionId}/workspace/export", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotSessionBySessionIdWorkspaceStatus"] = OperationDescriptor(method: "GET", path: "/ai/copilot/session/{sessionId}/workspace/status", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotSessionBySessionIdWorkspaceTypes"] = OperationDescriptor(method: "GET", path: "/ai/copilot/session/{sessionId}/workspace/types", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotSessionsByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/sessions/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotUsageByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/usage/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotUsageOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/usage-org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotVersionByVersionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/version/{versionId}", pathParameters: ["versionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotVersionByVersionIdDiffByCompareVersionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/version/{versionId}/diff/{compareVersionId}", pathParameters: ["versionId", "compareVersionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getAiCopilotVersionsBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/copilot/versions/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getAiUsageOrgByOrgIdBreakdown"] = OperationDescriptor(method: "GET", path: "/ai-usage/org/{orgId}/breakdown", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getAiUsageOrgByOrgIdExhaustionEvents"] = OperationDescriptor(method: "GET", path: "/ai-usage/org/{orgId}/exhaustion-events", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getAiUsageOrgByOrgIdHistory"] = OperationDescriptor(method: "GET", path: "/ai-usage/org/{orgId}/history", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -100,6 +91,33 @@ extension OperationsClient {
         ops["getAiUsageOrgByOrgIdRollups"] = OperationDescriptor(method: "GET", path: "/ai-usage/org/{orgId}/rollups", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getAiUsageOrgByOrgIdSummary"] = OperationDescriptor(method: "GET", path: "/ai-usage/org/{orgId}/summary", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getAiUsageOrgByOrgIdVerament"] = OperationDescriptor(method: "GET", path: "/ai-usage/org/{orgId}/verament", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentAutocomplete"] = OperationDescriptor(method: "GET", path: "/ai/verament/autocomplete", pathParameters: [], requiredQuery: ["projectId"], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentContextSummaryByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/verament/context-summary/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentCreditStatusByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/verament/credit-status/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentDeployByDeployId"] = OperationDescriptor(method: "GET", path: "/ai/verament/deploy/{deployId}", pathParameters: ["deployId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentDeployHistoryByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/verament/deploy/history/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentExecutionByExecutionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/execution/{executionId}", pathParameters: ["executionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentExecutionsBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/executions/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentGitBranchesBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/git/branches/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentGitFilesBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/git/files/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentGitLogBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/git/log/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentGitStatusBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/git/status/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentJobByJobId"] = OperationDescriptor(method: "GET", path: "/ai/verament/job/{jobId}", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentManifestByManifestId"] = OperationDescriptor(method: "GET", path: "/ai/verament/manifest/{manifestId}", pathParameters: ["manifestId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentMetricsByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/verament/metrics/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentMetricsOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/ai/verament/metrics/org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentModelsByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/verament/models/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentSessionBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/session/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentSessionBySessionIdEditorFiles"] = OperationDescriptor(method: "GET", path: "/ai/verament/session/{sessionId}/editor-files", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentSessionBySessionIdWorkspaceExport"] = OperationDescriptor(method: "GET", path: "/ai/verament/session/{sessionId}/workspace/export", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentSessionBySessionIdWorkspaceStatus"] = OperationDescriptor(method: "GET", path: "/ai/verament/session/{sessionId}/workspace/status", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentSessionBySessionIdWorkspaceTypes"] = OperationDescriptor(method: "GET", path: "/ai/verament/session/{sessionId}/workspace/types", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentSessionsByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/verament/sessions/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentUsageByProjectId"] = OperationDescriptor(method: "GET", path: "/ai/verament/usage/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentUsageOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/ai/verament/usage-org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentVersionByVersionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/version/{versionId}", pathParameters: ["versionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentVersionByVersionIdDiffByCompareVersionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/version/{versionId}/diff/{compareVersionId}", pathParameters: ["versionId", "compareVersionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getAiVeramentVersionsBySessionId"] = OperationDescriptor(method: "GET", path: "/ai/verament/versions/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getAlertRulesProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/alert-rules/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getAnnouncements"] = OperationDescriptor(method: "GET", path: "/announcements", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getAuditOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/audit/org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -124,7 +142,9 @@ extension OperationsClient {
         ops["getBillingOrgByOrgIdCostBreakdown"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/cost-breakdown", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getBillingOrgByOrgIdCreditsAutoTopup"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/credits/auto-topup", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getBillingOrgByOrgIdCreditsTransactions"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/credits/transactions", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getBillingOrgByOrgIdCustomPlan"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/custom-plan", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getBillingOrgByOrgIdFounder"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/founder", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getBillingOrgByOrgIdFreeOrgStatus"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/free-org-status", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getBillingOrgByOrgIdHosting"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/hosting", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getBillingOrgByOrgIdInfrastructure"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/infrastructure", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getBillingOrgByOrgIdInvoices"] = OperationDescriptor(method: "GET", path: "/billing/org/{orgId}/invoices", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -163,21 +183,10 @@ extension OperationsClient {
         ops["getDeploymentsProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/deployments/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getDeploymentsProjectByProjectIdStats"] = OperationDescriptor(method: "GET", path: "/deployments/project/{projectId}/stats", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getDeploymentsTokensProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/deployments/tokens/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsAiSearch"] = OperationDescriptor(method: "GET", path: "/docs/ai-search", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsApiEndpoints"] = OperationDescriptor(method: "GET", path: "/docs/api-endpoints", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsApiEndpointsById"] = OperationDescriptor(method: "GET", path: "/docs/api-endpoints/{id}", pathParameters: ["id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsCategories"] = OperationDescriptor(method: "GET", path: "/docs/categories", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsChangelog"] = OperationDescriptor(method: "GET", path: "/docs/changelog", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsChangelogById"] = OperationDescriptor(method: "GET", path: "/docs/changelog/{id}", pathParameters: ["id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsExamples"] = OperationDescriptor(method: "GET", path: "/docs/examples", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsExamplesBySlug"] = OperationDescriptor(method: "GET", path: "/docs/examples/{slug}", pathParameters: ["slug"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsProjectByProjectIdQuickstart"] = OperationDescriptor(method: "GET", path: "/docs/project/{projectId}/quickstart", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsSdks"] = OperationDescriptor(method: "GET", path: "/docs/sdks", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsSdksByPlatform"] = OperationDescriptor(method: "GET", path: "/docs/sdks/{platform}", pathParameters: ["platform"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsSdksBySdkIdExamples"] = OperationDescriptor(method: "GET", path: "/docs/sdks/{sdkId}/examples", pathParameters: ["sdkId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsSearch"] = OperationDescriptor(method: "GET", path: "/docs/search", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsV2Pages"] = OperationDescriptor(method: "GET", path: "/docs/v2/pages", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getDocsV2PagesBySlug"] = OperationDescriptor(method: "GET", path: "/docs/v2/pages/{slug}", pathParameters: ["slug"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getDocumentsByCollectionEstimatedCount"] = OperationDescriptor(method: "GET", path: "/documents/{collection}/estimatedCount", pathParameters: ["collection"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getDocumentsByCollectionFindByIdById"] = OperationDescriptor(method: "GET", path: "/documents/{collection}/findById/{id}", pathParameters: ["collection", "id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getDocumentsByCollectionIndexes"] = OperationDescriptor(method: "GET", path: "/documents/{collection}/indexes", pathParameters: ["collection"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getDocumentsCollections"] = OperationDescriptor(method: "GET", path: "/documents/collections", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getEarlyByNumber"] = OperationDescriptor(method: "GET", path: "/early/{number}", pathParameters: ["number"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getEarlyWall"] = OperationDescriptor(method: "GET", path: "/early/wall", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getEnterpriseOrgByOrgIdContract"] = OperationDescriptor(method: "GET", path: "/enterprise/org/{orgId}/contract", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -190,6 +199,8 @@ extension OperationsClient {
         ops["getEnterprisePricing"] = OperationDescriptor(method: "GET", path: "/enterprise/pricing", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getEnterpriseQuotesByQuoteId"] = OperationDescriptor(method: "GET", path: "/enterprise/quotes/{quoteId}", pathParameters: ["quoteId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getEntitlementsOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/entitlements/org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getFunctionJobs"] = OperationDescriptor(method: "GET", path: "/function-jobs", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getFunctionJobsByJobId"] = OperationDescriptor(method: "GET", path: "/function-jobs/{jobId}", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getFunctionsByFunctionId"] = OperationDescriptor(method: "GET", path: "/functions/{functionId}", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getFunctionsByFunctionIdDeployStatus"] = OperationDescriptor(method: "GET", path: "/functions/{functionId}/deploy-status", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getFunctionsByFunctionIdInvocations"] = OperationDescriptor(method: "GET", path: "/functions/{functionId}/invocations", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -197,6 +208,8 @@ extension OperationsClient {
         ops["getFunctionsByFunctionIdMetrics"] = OperationDescriptor(method: "GET", path: "/functions/{functionId}/metrics", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getFunctionsByFunctionIdSchedule"] = OperationDescriptor(method: "GET", path: "/functions/{functionId}/schedule", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getFunctionsByFunctionIdTriggers"] = OperationDescriptor(method: "GET", path: "/functions/{functionId}/triggers", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getFunctionsByFunctionIdWebhook"] = OperationDescriptor(method: "GET", path: "/functions/{functionId}/webhook", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getFunctionsByFunctionIdWebhookDeliveries"] = OperationDescriptor(method: "GET", path: "/functions/{functionId}/webhook/deliveries", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getFunctionsInvocations"] = OperationDescriptor(method: "GET", path: "/functions/invocations", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getFunctionsInvocationsFunctionByFunctionId"] = OperationDescriptor(method: "GET", path: "/functions/invocations/function/{functionId}", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getFunctionsProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/functions/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -231,6 +244,7 @@ extension OperationsClient {
         ops["getMcpSession"] = OperationDescriptor(method: "GET", path: "/mcp/session", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getMeBadges"] = OperationDescriptor(method: "GET", path: "/me/badges", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getMeCreator"] = OperationDescriptor(method: "GET", path: "/me/creator", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getMeInvites"] = OperationDescriptor(method: "GET", path: "/me/invites", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getMetricsOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/metrics/org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getMetricsProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/metrics/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getMetricsProjectByProjectIdOverview"] = OperationDescriptor(method: "GET", path: "/metrics/project/{projectId}/overview", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -246,6 +260,8 @@ extension OperationsClient {
         ops["getOpenapiYaml"] = OperationDescriptor(method: "GET", path: "/openapi.yaml", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getOrgs"] = OperationDescriptor(method: "GET", path: "/orgs", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getOrgsByOrgIdAccessMatrix"] = OperationDescriptor(method: "GET", path: "/orgs/{orgId}/access-matrix", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getOrgsByOrgIdAccessRequests"] = OperationDescriptor(method: "GET", path: "/orgs/{orgId}/access-requests", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getOrgsByOrgIdAiTraining"] = OperationDescriptor(method: "GET", path: "/orgs/{orgId}/ai-training", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getOrgsByOrgIdBlueprintDefaults"] = OperationDescriptor(method: "GET", path: "/orgs/{orgId}/blueprint-defaults", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getOrgsByOrgIdChangeRequests"] = OperationDescriptor(method: "GET", path: "/orgs/{orgId}/change-requests", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getOrgsByOrgIdDataRegion"] = OperationDescriptor(method: "GET", path: "/orgs/{orgId}/data-region", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -272,26 +288,49 @@ extension OperationsClient {
         ops["getPlansByPlanId"] = OperationDescriptor(method: "GET", path: "/plans/{planId}", pathParameters: ["planId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getPlansOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/plans/org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getPricingAiFeatures"] = OperationDescriptor(method: "GET", path: "/pricing/ai-features", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getPricingCatalog"] = OperationDescriptor(method: "GET", path: "/pricing/catalog", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getPricingCompare"] = OperationDescriptor(method: "GET", path: "/pricing/compare", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getPricingEnterprise"] = OperationDescriptor(method: "GET", path: "/pricing/enterprise", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getPricingPlans"] = OperationDescriptor(method: "GET", path: "/pricing/plans", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getPricingPlansByPlan"] = OperationDescriptor(method: "GET", path: "/pricing/plans/{plan}", pathParameters: ["plan"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjects"] = OperationDescriptor(method: "GET", path: "/projects", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByIdInsights"] = OperationDescriptor(method: "GET", path: "/projects/{id}/insights", pathParameters: ["id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByIdInsightsAnalysisEstimate"] = OperationDescriptor(method: "GET", path: "/projects/{id}/insights/analysis/estimate", pathParameters: ["id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectId"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAnalyticsCharts"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/analytics/charts", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAnalyticsChartsByChartId"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/analytics/charts/{chartId}", pathParameters: ["projectId", "chartId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAnalyticsDashboards"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/analytics/dashboards", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAnalyticsDashboardsByDashboardId"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}/embed", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAnalyticsUsage"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/analytics/usage", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdApiKeys"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/api-keys", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdAuthActivity"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/activity", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAuthAdminUsersByUserId"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/admin/users/{userId}", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAuthEmailSender"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/email-sender", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAuthEmailTemplates"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/email-templates", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAuthMagicContinue"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/magic/continue", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdAuthMe"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/me", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdAuthOauthApps"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/oauth-apps", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdAuthOauthProviders"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/oauth/providers", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdAuthSessions"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/sessions", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdAuthSettings"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/settings", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAuthUsersExports"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/users/exports", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAuthUsersExportsByExportId"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/users/exports/{exportId}", pathParameters: ["projectId", "exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdAuthWellKnownJwksJson"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/auth/.well-known/jwks.json", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdBranches"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/branches", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdBranchesByBranchNameUrl"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/branches/{branchName}/url", pathParameters: ["projectId", "branchName"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdDatabaseDedicated"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/database/dedicated", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdDatabaseDedicatedConnection"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/database/dedicated/connection", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdDatabaseDedicatedStatus"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/database/dedicated/status", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdDatabaseExports"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/database/exports", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdDatabaseExportsByExportId"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/database/exports/{exportId}", pathParameters: ["projectId", "exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdDeletionPreview"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/deletion-preview", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdDirectAccess"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/direct-access", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdDocumentsByCollectionEstimatedCount"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/documents/{collection}/estimatedCount", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdDocumentsByCollectionFindByIdById"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/documents/{collection}/findById/{id}", pathParameters: ["projectId", "collection", "id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdDocumentsByCollectionIndexes"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/documents/{collection}/indexes", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdDocumentsCollections"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/documents/collections", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdDocumentsRules"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/documents/rules", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdEnvVars"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/env-vars", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdEnvironments"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/environments", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdEnvironmentsByEnvIdDomainStatus"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/environments/{envId}/domain-status", pathParameters: ["projectId", "envId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -304,6 +343,8 @@ extension OperationsClient {
         ops["getProjectsByProjectIdGithubRepos"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/github/repos", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdGithubStatus"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/github/status", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdGithubTrackedRepos"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/github/tracked-repos", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdGraphqlSchema"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/graphql/schema", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdHostingDatabaseAccess"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/hosting/database-access", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdInfrastructure"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/infrastructure", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdInfrastructureByInstanceIdMetrics"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/infrastructure/{instanceId}/metrics", pathParameters: ["projectId", "instanceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdInfrastructureByInstanceIdReplicas"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/infrastructure/{instanceId}/replicas", pathParameters: ["projectId", "instanceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -326,6 +367,7 @@ extension OperationsClient {
         ops["getProjectsByProjectIdUsersByUserId"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/users/{userId}", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdUsersByUserIdSessions"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/users/{userId}/sessions", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsByProjectIdUsersStats"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/users/stats", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getProjectsByProjectIdVeramentAutomationCeiling"] = OperationDescriptor(method: "GET", path: "/projects/{projectId}/verament/automation-ceiling", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getProjectsSlugAvailable"] = OperationDescriptor(method: "GET", path: "/projects/slug-available", pathParameters: [], requiredQuery: ["orgId", "slug"], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getQuickstartProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/quickstart/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getQuickstartProjectByProjectIdJson"] = OperationDescriptor(method: "GET", path: "/quickstart/project/{projectId}/json", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -353,6 +395,7 @@ extension OperationsClient {
         ops["getSecurityAuditByProjectId"] = OperationDescriptor(method: "GET", path: "/security/audit/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getSecurityOverviewByProjectId"] = OperationDescriptor(method: "GET", path: "/security/overview/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getSecurityVariablesProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/security/variables/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getServicesAlwaysOnPrice"] = OperationDescriptor(method: "GET", path: "/services/always-on-price", pathParameters: [], requiredQuery: ["projectId", "memory", "cpu"], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getServicesByServiceId"] = OperationDescriptor(method: "GET", path: "/services/{serviceId}", pathParameters: ["serviceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getServicesByServiceIdDeploymentsByDeploymentIdBuildLogs"] = OperationDescriptor(method: "GET", path: "/services/{serviceId}/deployments/{deploymentId}/build-logs", pathParameters: ["serviceId", "deploymentId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getServicesByServiceIdDeploymentsByDeploymentIdStatus"] = OperationDescriptor(method: "GET", path: "/services/{serviceId}/deployments/{deploymentId}/status", pathParameters: ["serviceId", "deploymentId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -361,7 +404,7 @@ extension OperationsClient {
         ops["getServicesByServiceIdLogs"] = OperationDescriptor(method: "GET", path: "/services/{serviceId}/logs", pathParameters: ["serviceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getServicesByServiceIdStatus"] = OperationDescriptor(method: "GET", path: "/services/{serviceId}/status", pathParameters: ["serviceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getServicesProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/services/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["getServicesProjectByProjectIdSummary"] = OperationDescriptor(method: "GET", path: "/services/project/{projectId}/summary", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getServicesProjectByProjectIdSummary"] = OperationDescriptor(method: "GET", path: "/services/project/{projectId}/summary", pathParameters: ["projectId"], requiredQuery: ["envId"], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getSsoMePausedAccess"] = OperationDescriptor(method: "GET", path: "/sso/me/paused-access", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getSsoOrgByOrgId"] = OperationDescriptor(method: "GET", path: "/sso/org/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getSsoOrgByOrgIdConnectionsByConnectionIdBreakGlass"] = OperationDescriptor(method: "GET", path: "/sso/org/{orgId}/connections/{connectionId}/break-glass", pathParameters: ["orgId", "connectionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -384,6 +427,7 @@ extension OperationsClient {
         ops["getStorageBucketsByBucketIdPolicies"] = OperationDescriptor(method: "GET", path: "/storage/buckets/{bucketId}/policies", pathParameters: ["bucketId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getStorageDownload"] = OperationDescriptor(method: "GET", path: "/storage/download", pathParameters: [], requiredQuery: ["key"], bodyKind: "none", bodyRequired: false, transport: "binary")
         ops["getStorageFilesByBucketIdMetadata"] = OperationDescriptor(method: "GET", path: "/storage/files/{bucketId}/metadata", pathParameters: ["bucketId"], requiredQuery: ["key"], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getStorageList"] = OperationDescriptor(method: "GET", path: "/storage/list", pathParameters: [], requiredQuery: ["bucket"], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getStorageMultipartListPending"] = OperationDescriptor(method: "GET", path: "/storage/multipart/list-pending", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getStorageUsageProjectByProjectId"] = OperationDescriptor(method: "GET", path: "/storage/usage/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getTemplates"] = OperationDescriptor(method: "GET", path: "/templates", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -392,6 +436,7 @@ extension OperationsClient {
         ops["getTenantBranding"] = OperationDescriptor(method: "GET", path: "/tenant/branding", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getUsersMe"] = OperationDescriptor(method: "GET", path: "/users/me", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getUsersMePreferences"] = OperationDescriptor(method: "GET", path: "/users/me/preferences", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["getV1AnalyticsEmbedByDashboardId"] = OperationDescriptor(method: "GET", path: "/v1/analytics/embed/{dashboardId}", pathParameters: ["dashboardId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getV1DataByProjectIdByTable"] = OperationDescriptor(method: "GET", path: "/v1/data/{projectId}/{table}", pathParameters: ["projectId", "table"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getV1DataByProjectIdByTableAggregate"] = OperationDescriptor(method: "GET", path: "/v1/data/{projectId}/{table}/aggregate", pathParameters: ["projectId", "table"], requiredQuery: ["fn"], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getV1DataByProjectIdByTableById"] = OperationDescriptor(method: "GET", path: "/v1/data/{projectId}/{table}/{id}", pathParameters: ["projectId", "table", "id"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -399,7 +444,7 @@ extension OperationsClient {
         ops["getV1Health"] = OperationDescriptor(method: "GET", path: "/v1/health", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getV1Project"] = OperationDescriptor(method: "GET", path: "/v1/project", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["getWellKnownOauthAuthorizationServer"] = OperationDescriptor(method: "GET", path: "/.well-known/oauth-authorization-server", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["patchAiCopilotSessionBySessionId"] = OperationDescriptor(method: "PATCH", path: "/ai/copilot/session/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["patchAiVeramentSessionBySessionId"] = OperationDescriptor(method: "PATCH", path: "/ai/verament/session/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchAuthMe"] = OperationDescriptor(method: "PATCH", path: "/auth/me", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchBillingOrgByOrgIdAddonsByAddonId"] = OperationDescriptor(method: "PATCH", path: "/billing/org/{orgId}/addons/{addonId}", pathParameters: ["orgId", "addonId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["patchBillingOrgByOrgIdContactsByContactId"] = OperationDescriptor(method: "PATCH", path: "/billing/org/{orgId}/contacts/{contactId}", pathParameters: ["orgId", "contactId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
@@ -413,6 +458,7 @@ extension OperationsClient {
         ops["patchIntegrationsSubscriptionsById"] = OperationDescriptor(method: "PATCH", path: "/integrations/subscriptions/{id}", pathParameters: ["id"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchOauthOrgByOrgIdProviderByProvider"] = OperationDescriptor(method: "PATCH", path: "/oauth/org/{orgId}/provider/{provider}", pathParameters: ["orgId", "provider"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchOrgsByOrgId"] = OperationDescriptor(method: "PATCH", path: "/orgs/{orgId}", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["patchOrgsByOrgIdAiTraining"] = OperationDescriptor(method: "PATCH", path: "/orgs/{orgId}/ai-training", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchOrgsByOrgIdBlueprintDefaults"] = OperationDescriptor(method: "PATCH", path: "/orgs/{orgId}/blueprint-defaults", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchOrgsByOrgIdDataRegion"] = OperationDescriptor(method: "PATCH", path: "/orgs/{orgId}/data-region", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchOrgsByOrgIdMembersByUserIdRole"] = OperationDescriptor(method: "PATCH", path: "/orgs/{orgId}/members/{userId}/role", pathParameters: ["orgId", "userId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
@@ -420,7 +466,10 @@ extension OperationsClient {
         ops["patchOrgsByOrgIdProfile"] = OperationDescriptor(method: "PATCH", path: "/orgs/{orgId}/profile", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["patchOrgsByOrgIdSecurity"] = OperationDescriptor(method: "PATCH", path: "/orgs/{orgId}/security", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchProjectsByProjectId"] = OperationDescriptor(method: "PATCH", path: "/projects/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["patchProjectsByProjectIdAnalyticsChartsByChartId"] = OperationDescriptor(method: "PATCH", path: "/projects/{projectId}/analytics/charts/{chartId}", pathParameters: ["projectId", "chartId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["patchProjectsByProjectIdAnalyticsDashboardsByDashboardId"] = OperationDescriptor(method: "PATCH", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchProjectsByProjectIdApiKeysByKeyId"] = OperationDescriptor(method: "PATCH", path: "/projects/{projectId}/api-keys/{keyId}", pathParameters: ["projectId", "keyId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["patchProjectsByProjectIdAuthEmailSender"] = OperationDescriptor(method: "PATCH", path: "/projects/{projectId}/auth/email-sender", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchProjectsByProjectIdAuthSettings"] = OperationDescriptor(method: "PATCH", path: "/projects/{projectId}/auth/settings", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchProjectsByProjectIdEnvVarsByEnvVarId"] = OperationDescriptor(method: "PATCH", path: "/projects/{projectId}/env-vars/{envVarId}", pathParameters: ["projectId", "envVarId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["patchProjectsByProjectIdEnvironmentsByEnvId"] = OperationDescriptor(method: "PATCH", path: "/projects/{projectId}/environments/{envId}", pathParameters: ["projectId", "envId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
@@ -441,47 +490,50 @@ extension OperationsClient {
         ops["patchUsersMePreferences"] = OperationDescriptor(method: "PATCH", path: "/users/me/preferences", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["patchV1DataByProjectIdByTableBulk"] = OperationDescriptor(method: "PATCH", path: "/v1/data/{projectId}/{table}/bulk", pathParameters: ["projectId", "table"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["patchV1DataByProjectIdByTableById"] = OperationDescriptor(method: "PATCH", path: "/v1/data/{projectId}/{table}/{id}", pathParameters: ["projectId", "table", "id"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotAlertRuleSuggestion"] = OperationDescriptor(method: "POST", path: "/ai/copilot/alert-rule-suggestion", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotAlertRuleSuggestionEstimate"] = OperationDescriptor(method: "POST", path: "/ai/copilot/alert-rule-suggestion/estimate", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotChat"] = OperationDescriptor(method: "POST", path: "/ai/copilot/chat", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotChatStream"] = OperationDescriptor(method: "POST", path: "/ai/copilot/chat/stream", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "sse")
-        ops["postAiCopilotExecute"] = OperationDescriptor(method: "POST", path: "/ai/copilot/execute", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotExecutionByExecutionIdPause"] = OperationDescriptor(method: "POST", path: "/ai/copilot/execution/{executionId}/pause", pathParameters: ["executionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotExecutionByExecutionIdResume"] = OperationDescriptor(method: "POST", path: "/ai/copilot/execution/{executionId}/resume", pathParameters: ["executionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotExecutionByExecutionIdRollback"] = OperationDescriptor(method: "POST", path: "/ai/copilot/execution/{executionId}/rollback", pathParameters: ["executionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotExportByVersionId"] = OperationDescriptor(method: "POST", path: "/ai/copilot/export/{versionId}", pathParameters: ["versionId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotExportGithub"] = OperationDescriptor(method: "POST", path: "/ai/copilot/export/github", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotFeedback"] = OperationDescriptor(method: "POST", path: "/ai/copilot/feedback", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotGenerationByManifestIdCancel"] = OperationDescriptor(method: "POST", path: "/ai/copilot/generation/{manifestId}/cancel", pathParameters: ["manifestId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotGitBranch"] = OperationDescriptor(method: "POST", path: "/ai/copilot/git/branch", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotGitClone"] = OperationDescriptor(method: "POST", path: "/ai/copilot/git/clone", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotGitCommit"] = OperationDescriptor(method: "POST", path: "/ai/copilot/git/commit", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotGitInit"] = OperationDescriptor(method: "POST", path: "/ai/copilot/git/init", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotGitPull"] = OperationDescriptor(method: "POST", path: "/ai/copilot/git/pull", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotGitPush"] = OperationDescriptor(method: "POST", path: "/ai/copilot/git/push", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotGitWrite"] = OperationDescriptor(method: "POST", path: "/ai/copilot/git/write", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotJob"] = OperationDescriptor(method: "POST", path: "/ai/copilot/job", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotJobByJobIdCancel"] = OperationDescriptor(method: "POST", path: "/ai/copilot/job/{jobId}/cancel", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotJobByJobIdRetry"] = OperationDescriptor(method: "POST", path: "/ai/copilot/job/{jobId}/retry", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotManifestByManifestIdPause"] = OperationDescriptor(method: "POST", path: "/ai/copilot/manifest/{manifestId}/pause", pathParameters: ["manifestId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postAiCopilotMemoriesByMemoryIdPromote"] = OperationDescriptor(method: "POST", path: "/ai/copilot/memories/{memoryId}/promote", pathParameters: ["memoryId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotRateByMessageId"] = OperationDescriptor(method: "POST", path: "/ai/copilot/rate/{messageId}", pathParameters: ["messageId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotSessionBySessionIdArtifactBody"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/artifact-body", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotSessionBySessionIdBrainstormStop"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/brainstorm/stop", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceEnv"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/env", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceFix"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/fix", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceHeartbeat"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/heartbeat", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceInstall"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/install", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspacePrepare"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/prepare", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceRelease"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/release", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceRepairsApply"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/repairs/apply", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceRestore"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/restore", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceRun"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/run", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotSessionBySessionIdWorkspaceStop"] = OperationDescriptor(method: "POST", path: "/ai/copilot/session/{sessionId}/workspace/stop", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postAiCopilotSessions"] = OperationDescriptor(method: "POST", path: "/ai/copilot/sessions", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotTableFilters"] = OperationDescriptor(method: "POST", path: "/ai/copilot/table-filters", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotTableFiltersEstimate"] = OperationDescriptor(method: "POST", path: "/ai/copilot/table-filters/estimate", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postAiCopilotTrainingConsentBySessionId"] = OperationDescriptor(method: "POST", path: "/ai/copilot/training-consent/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAccessRequests"] = OperationDescriptor(method: "POST", path: "/access-requests", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAccountExports"] = OperationDescriptor(method: "POST", path: "/account/exports", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAccountExportsByExportIdDownloadUrl"] = OperationDescriptor(method: "POST", path: "/account/exports/{exportId}/download-url", pathParameters: ["exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentAlertRuleSuggestion"] = OperationDescriptor(method: "POST", path: "/ai/verament/alert-rule-suggestion", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentAlertRuleSuggestionEstimate"] = OperationDescriptor(method: "POST", path: "/ai/verament/alert-rule-suggestion/estimate", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentChat"] = OperationDescriptor(method: "POST", path: "/ai/verament/chat", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentChatStream"] = OperationDescriptor(method: "POST", path: "/ai/verament/chat/stream", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "sse")
+        ops["postAiVeramentExecute"] = OperationDescriptor(method: "POST", path: "/ai/verament/execute", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentExecutionByExecutionIdPause"] = OperationDescriptor(method: "POST", path: "/ai/verament/execution/{executionId}/pause", pathParameters: ["executionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentExecutionByExecutionIdResume"] = OperationDescriptor(method: "POST", path: "/ai/verament/execution/{executionId}/resume", pathParameters: ["executionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentExecutionByExecutionIdRollback"] = OperationDescriptor(method: "POST", path: "/ai/verament/execution/{executionId}/rollback", pathParameters: ["executionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentExportByVersionId"] = OperationDescriptor(method: "POST", path: "/ai/verament/export/{versionId}", pathParameters: ["versionId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentExportGithub"] = OperationDescriptor(method: "POST", path: "/ai/verament/export/github", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentFeedback"] = OperationDescriptor(method: "POST", path: "/ai/verament/feedback", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentGenerationByManifestIdCancel"] = OperationDescriptor(method: "POST", path: "/ai/verament/generation/{manifestId}/cancel", pathParameters: ["manifestId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentGitBranch"] = OperationDescriptor(method: "POST", path: "/ai/verament/git/branch", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentGitClone"] = OperationDescriptor(method: "POST", path: "/ai/verament/git/clone", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentGitCommit"] = OperationDescriptor(method: "POST", path: "/ai/verament/git/commit", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentGitInit"] = OperationDescriptor(method: "POST", path: "/ai/verament/git/init", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentGitPull"] = OperationDescriptor(method: "POST", path: "/ai/verament/git/pull", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentGitPush"] = OperationDescriptor(method: "POST", path: "/ai/verament/git/push", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentGitWrite"] = OperationDescriptor(method: "POST", path: "/ai/verament/git/write", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentJob"] = OperationDescriptor(method: "POST", path: "/ai/verament/job", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentJobByJobIdCancel"] = OperationDescriptor(method: "POST", path: "/ai/verament/job/{jobId}/cancel", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentJobByJobIdRetry"] = OperationDescriptor(method: "POST", path: "/ai/verament/job/{jobId}/retry", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentManifestByManifestIdPause"] = OperationDescriptor(method: "POST", path: "/ai/verament/manifest/{manifestId}/pause", pathParameters: ["manifestId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAiVeramentMemoriesByMemoryIdPromote"] = OperationDescriptor(method: "POST", path: "/ai/verament/memories/{memoryId}/promote", pathParameters: ["memoryId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentRateByMessageId"] = OperationDescriptor(method: "POST", path: "/ai/verament/rate/{messageId}", pathParameters: ["messageId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentSessionBySessionIdArtifactBody"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/artifact-body", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentSessionBySessionIdBrainstormStop"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/brainstorm/stop", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceEnv"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/env", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceFix"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/fix", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceHeartbeat"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/heartbeat", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceInstall"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/install", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspacePrepare"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/prepare", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceRelease"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/release", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceRepairsApply"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/repairs/apply", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceRestore"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/restore", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceRun"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/run", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentSessionBySessionIdWorkspaceStop"] = OperationDescriptor(method: "POST", path: "/ai/verament/session/{sessionId}/workspace/stop", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postAiVeramentSessions"] = OperationDescriptor(method: "POST", path: "/ai/verament/sessions", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentTableFilters"] = OperationDescriptor(method: "POST", path: "/ai/verament/table-filters", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentTableFiltersEstimate"] = OperationDescriptor(method: "POST", path: "/ai/verament/table-filters/estimate", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postAiVeramentTrainingConsentBySessionId"] = OperationDescriptor(method: "POST", path: "/ai/verament/training-consent/{sessionId}", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postAlertRulesProjectByProjectId"] = OperationDescriptor(method: "POST", path: "/alert-rules/project/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postAuthAccountSetup"] = OperationDescriptor(method: "POST", path: "/auth/account-setup", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postAuthAccountSetupCheck"] = OperationDescriptor(method: "POST", path: "/auth/account-setup/check", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
@@ -500,6 +552,7 @@ extension OperationsClient {
         ops["postAuthMfaEnrollConfirm"] = OperationDescriptor(method: "POST", path: "/auth/mfa/enroll-confirm", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postAuthMfaEnrollStart"] = OperationDescriptor(method: "POST", path: "/auth/mfa/enroll-start", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postAuthMfaRegenerateCodes"] = OperationDescriptor(method: "POST", path: "/auth/mfa/regenerate-codes", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postAuthMfaUnlock"] = OperationDescriptor(method: "POST", path: "/auth/mfa/unlock", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postAuthMfaVerify"] = OperationDescriptor(method: "POST", path: "/auth/mfa/verify", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postAuthReauthenticate"] = OperationDescriptor(method: "POST", path: "/auth/reauthenticate", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postAuthRefresh"] = OperationDescriptor(method: "POST", path: "/auth/refresh", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -531,6 +584,8 @@ extension OperationsClient {
         ops["postBillingOrgByOrgIdChangePlanPreview"] = OperationDescriptor(method: "POST", path: "/billing/org/{orgId}/change-plan/preview", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postBillingOrgByOrgIdContacts"] = OperationDescriptor(method: "POST", path: "/billing/org/{orgId}/contacts", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postBillingOrgByOrgIdCreditsPurchase"] = OperationDescriptor(method: "POST", path: "/billing/org/{orgId}/credits/purchase", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postBillingOrgByOrgIdCustomPlanChange"] = OperationDescriptor(method: "POST", path: "/billing/org/{orgId}/custom-plan/change", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postBillingOrgByOrgIdCustomPlanPreview"] = OperationDescriptor(method: "POST", path: "/billing/org/{orgId}/custom-plan/preview", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postBillingOrgByOrgIdPause"] = OperationDescriptor(method: "POST", path: "/billing/org/{orgId}/pause", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postBillingOrgByOrgIdPortal"] = OperationDescriptor(method: "POST", path: "/billing/org/{orgId}/portal", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postBillingOrgByOrgIdReactivate"] = OperationDescriptor(method: "POST", path: "/billing/org/{orgId}/reactivate", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -552,18 +607,41 @@ extension OperationsClient {
         ops["postDeploymentsTokens"] = OperationDescriptor(method: "POST", path: "/deployments/tokens", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postDeploymentsTokensByTokenIdRevoke"] = OperationDescriptor(method: "POST", path: "/deployments/tokens/{tokenId}/revoke", pathParameters: ["tokenId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postDeploymentsTrigger"] = OperationDescriptor(method: "POST", path: "/deployments/trigger", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postDocsFeedback"] = OperationDescriptor(method: "POST", path: "/docs/feedback", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postDocsSearchClick"] = OperationDescriptor(method: "POST", path: "/docs/search-click", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionAggregate"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/aggregate", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionBulkWrite"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/bulkWrite", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionCount"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/count", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionDeleteMany"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/deleteMany", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionDeleteOne"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/deleteOne", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionDistinct"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/distinct", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionFind"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/find", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionFindOne"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/findOne", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionFindOneAndDelete"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/findOneAndDelete", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionFindOneAndReplace"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/findOneAndReplace", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionFindOneAndUpdate"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/findOneAndUpdate", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionIndexes"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/indexes", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionInsertMany"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/insertMany", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionInsertOne"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/insertOne", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionReplaceOne"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/replaceOne", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionUpdateMany"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/updateMany", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsByCollectionUpdateOne"] = OperationDescriptor(method: "POST", path: "/documents/{collection}/updateOne", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsCollections"] = OperationDescriptor(method: "POST", path: "/documents/collections", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsCollectionsByNameRename"] = OperationDescriptor(method: "POST", path: "/documents/collections/{name}/rename", pathParameters: ["name"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postDocumentsCommand"] = OperationDescriptor(method: "POST", path: "/documents/command", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postEnterpriseInquire"] = OperationDescriptor(method: "POST", path: "/enterprise/inquire", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postEnterpriseQuotesByQuoteIdAccept"] = OperationDescriptor(method: "POST", path: "/enterprise/quotes/{quoteId}/accept", pathParameters: ["quoteId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postEntitlementsOrgByOrgIdCheck"] = OperationDescriptor(method: "POST", path: "/entitlements/org/{orgId}/check", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postFunctionJobsByJobIdCancel"] = OperationDescriptor(method: "POST", path: "/function-jobs/{jobId}/cancel", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postFunctionJobsByJobIdProgress"] = OperationDescriptor(method: "POST", path: "/function-jobs/{jobId}/progress", pathParameters: ["jobId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postFunctions"] = OperationDescriptor(method: "POST", path: "/functions", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postFunctionsByFunctionIdOrNameInvoke"] = OperationDescriptor(method: "POST", path: "/functions/{functionIdOrName}/invoke", pathParameters: ["functionIdOrName"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postFunctionsByFunctionIdOrNameJobs"] = OperationDescriptor(method: "POST", path: "/functions/{functionIdOrName}/jobs", pathParameters: ["functionIdOrName"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postFunctionsByFunctionIdTriggers"] = OperationDescriptor(method: "POST", path: "/functions/{functionId}/triggers", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postFunctionsByFunctionIdWebhookRotate"] = OperationDescriptor(method: "POST", path: "/functions/{functionId}/webhook/rotate", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postFunctionsSecrets"] = OperationDescriptor(method: "POST", path: "/functions/secrets", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postGeneratedByTable"] = OperationDescriptor(method: "POST", path: "/generated/{table}", pathParameters: ["table"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postGeneratedByTableBulk"] = OperationDescriptor(method: "POST", path: "/generated/{table}/bulk", pathParameters: ["table"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postGeneratedByTableQuery"] = OperationDescriptor(method: "POST", path: "/generated/{table}/query", pathParameters: ["table"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postGeneratedTransaction"] = OperationDescriptor(method: "POST", path: "/generated/_transaction", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postIncidents"] = OperationDescriptor(method: "POST", path: "/incidents", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postIncidentsBulk"] = OperationDescriptor(method: "POST", path: "/incidents/bulk", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postIncidentsByIncidentIdAck"] = OperationDescriptor(method: "POST", path: "/incidents/{incidentId}/ack", pathParameters: ["incidentId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -580,16 +658,12 @@ extension OperationsClient {
         ops["postMcpOauthToken"] = OperationDescriptor(method: "POST", path: "/mcp/oauth/token", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postMeEarlyWelcomeSeen"] = OperationDescriptor(method: "POST", path: "/me/early/welcome-seen", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionAggregate"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/aggregate", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postMongodbByCollectionAggregateCursor"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/aggregate/cursor", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionBulkWrite"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/bulkWrite", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionCount"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/count", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postMongodbByCollectionCursorByCursorIdClose"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/cursor/{cursorId}/close", pathParameters: ["collection", "cursorId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
-        ops["postMongodbByCollectionCursorByCursorIdNext"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/cursor/{cursorId}/next", pathParameters: ["collection", "cursorId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionDeleteMany"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/deleteMany", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionDeleteOne"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/deleteOne", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionDistinct"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/distinct", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionFind"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/find", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postMongodbByCollectionFindCursor"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/find/cursor", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionFindOne"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/findOne", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionFindOneAndDelete"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/findOneAndDelete", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postMongodbByCollectionFindOneAndReplace"] = OperationDescriptor(method: "POST", path: "/mongodb/{collection}/findOneAndReplace", pathParameters: ["collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
@@ -609,7 +683,11 @@ extension OperationsClient {
         ops["postOnboardingOrgByOrgIdAutoSetup"] = OperationDescriptor(method: "POST", path: "/onboarding/org/{orgId}/auto-setup", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postOnboardingOrgByOrgIdCompleteStep"] = OperationDescriptor(method: "POST", path: "/onboarding/org/{orgId}/complete-step", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postOrgs"] = OperationDescriptor(method: "POST", path: "/orgs", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postOrgsByOrgIdAccessRequestsByRequestIdApprove"] = OperationDescriptor(method: "POST", path: "/orgs/{orgId}/access-requests/{requestId}/approve", pathParameters: ["orgId", "requestId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postOrgsByOrgIdAccessRequestsByRequestIdDecline"] = OperationDescriptor(method: "POST", path: "/orgs/{orgId}/access-requests/{requestId}/decline", pathParameters: ["orgId", "requestId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postOrgsByOrgIdAccessRequestsDeclineAll"] = OperationDescriptor(method: "POST", path: "/orgs/{orgId}/access-requests/decline-all", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postOrgsByOrgIdChangeRequests"] = OperationDescriptor(method: "POST", path: "/orgs/{orgId}/change-requests", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postOrgsByOrgIdInvitesByInviteIdLink"] = OperationDescriptor(method: "POST", path: "/orgs/{orgId}/invites/{inviteId}/link", pathParameters: ["orgId", "inviteId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postOrgsByOrgIdInvitesByInviteIdResend"] = OperationDescriptor(method: "POST", path: "/orgs/{orgId}/invites/{inviteId}/resend", pathParameters: ["orgId", "inviteId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postOrgsByOrgIdLeaveRequests"] = OperationDescriptor(method: "POST", path: "/orgs/{orgId}/leave-requests", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postOrgsByOrgIdLeaveRequestsByRequestIdApprove"] = OperationDescriptor(method: "POST", path: "/orgs/{orgId}/leave-requests/{requestId}/approve", pathParameters: ["orgId", "requestId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
@@ -629,32 +707,72 @@ extension OperationsClient {
         ops["postPlansApply"] = OperationDescriptor(method: "POST", path: "/plans/apply", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postPlansSave"] = OperationDescriptor(method: "POST", path: "/plans/save", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjects"] = OperationDescriptor(method: "POST", path: "/projects", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByIdInsightsAnalysis"] = OperationDescriptor(method: "POST", path: "/projects/{id}/insights/analysis", pathParameters: ["id"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAnalyticsCharts"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/analytics/charts", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAnalyticsChartsByChartIdRun"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/analytics/charts/{chartId}/run", pathParameters: ["projectId", "chartId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAnalyticsDashboards"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/analytics/dashboards", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAnalyticsDashboardsByDashboardIdData"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}/data", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedCheck"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}/embed/check", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedPublish"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}/embed/publish", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedRevoke"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}/embed/revoke", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdApiKeys"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/api-keys", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdApiKeysByKeyIdReveal"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/api-keys/{keyId}/reveal", pathParameters: ["projectId", "keyId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdApiKeysByKeyIdRevoke"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/api-keys/{keyId}/revoke", pathParameters: ["projectId", "keyId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdApiKeysByKeyIdRotate"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/api-keys/{keyId}/rotate", pathParameters: ["projectId", "keyId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdApiKeysSplit"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/api-keys/split", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdAuthAdminInvite"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/admin/invite", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAuthEmailSenderTest"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/email-sender/test", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAuthEmailTemplatesByKindPreview"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/email-templates/{kind}/preview", pathParameters: ["projectId", "kind"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthForgotPassword"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/forgot-password", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthLogin"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/login", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthLogout"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/logout", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdAuthMagicSend"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/magic/send", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAuthMagicToken"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/magic/token", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthMfaDisable"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/mfa/disable", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthMfaEnrollConfirm"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/mfa/enroll-confirm", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthMfaEnrollStart"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/mfa/enroll-start", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdAuthMfaRegenerateCodes"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/mfa/regenerate-codes", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAuthMfaStepUp"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/mfa/step-up", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthMfaVerify"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/mfa/verify", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthOauthByProviderStart"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/oauth/{provider}/start", pathParameters: ["projectId", "provider"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthOauthToken"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/oauth/token", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdAuthPasswordChange"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/password/change", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthRefresh"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/refresh", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdAuthResetPassword"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/reset-password", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthSignup"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/signup", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthSyncUsers"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/sync-users", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdAuthUsersExports"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/users/exports", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdAuthUsersExportsByExportIdDownloadUrl"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/users/exports/{exportId}/download-url", pathParameters: ["projectId", "exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdAuthVerify"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/verify", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdAuthVerifyEmailConfirm"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/verify-email/confirm", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postProjectsByProjectIdAuthVerifyEmailSend"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/verify-email/send", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdAuthVerifyEmailSend"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/auth/verify-email/send", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdBranches"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/branches", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdDatabaseDedicated"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/database/dedicated", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdDatabaseDedicatedRestart"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/database/dedicated/restart", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDatabaseExports"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/database/exports", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDatabaseExportsByExportIdDownloadUrl"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/database/exports/{exportId}/download-url", pathParameters: ["projectId", "exportId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdDbReset"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/db/reset", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postProjectsByProjectIdDirectAccessDisable"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/direct-access/disable", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDirectAccessEnable"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/direct-access/enable", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDirectAccessRotatePassword"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/direct-access/rotate-password", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionBulkWrite"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/bulkWrite", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionCount"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/count", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionDeleteMany"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/deleteMany", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionDeleteOne"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/deleteOne", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionFind"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/find", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionFindOne"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/findOne", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionFindOneAndDelete"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/findOneAndDelete", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionFindOneAndReplace"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/findOneAndReplace", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionFindOneAndUpdate"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/findOneAndUpdate", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionIndexes"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/indexes", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionInsertMany"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/insertMany", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionInsertOne"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/insertOne", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionReplaceOne"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/replaceOne", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionUpdateMany"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/updateMany", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsByCollectionUpdateOne"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/{collection}/updateOne", pathParameters: ["projectId", "collection"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsCollections"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/collections", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsCollectionsByNameRename"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/collections/{name}/rename", pathParameters: ["projectId", "name"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdDocumentsRules"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/documents/rules", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdEnvVars"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/env-vars", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdEnvironments"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/environments", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdEnvironmentsBackfillUrls"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/environments/backfill-urls", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -664,9 +782,9 @@ extension OperationsClient {
         ops["postProjectsByProjectIdEnvironmentsByEnvIdVerifyCname"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/environments/{envId}/verify-cname", pathParameters: ["projectId", "envId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdEnvironmentsByEnvIdVerifyDomain"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/environments/{envId}/verify-domain", pathParameters: ["projectId", "envId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdGithubBranch"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/github/branch", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["postProjectsByProjectIdGithubConnect"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/github/connect", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdGithubPull"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/github/pull", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdGithubPush"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/github/push", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdGithubReuse"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/github/reuse", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdInfrastructureByInstanceIdMigrateNow"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/infrastructure/{instanceId}/migrate-now", pathParameters: ["projectId", "instanceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdInfrastructureByInstanceIdReplica"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/infrastructure/{instanceId}/replica", pathParameters: ["projectId", "instanceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdInfrastructureByInstanceIdReplicaPreview"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/infrastructure/{instanceId}/replica-preview", pathParameters: ["projectId", "instanceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
@@ -685,15 +803,17 @@ extension OperationsClient {
         ops["postProjectsByProjectIdMembers"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/members", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdPromotions"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/promotions", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdRegion"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/region", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
-        ops["postProjectsByProjectIdSettingsJwtRotate"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/settings/jwt/rotate", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdSettingsJwtRotate"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/settings/jwt/rotate", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdUsers"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/users", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdUsersByUserIdBan"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/users/{userId}/ban", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdUsersByUserIdSendMagicLink"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/users/{userId}/send-magic-link", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postProjectsByProjectIdUsersByUserIdSendPasswordReset"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/users/{userId}/send-password-reset", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postProjectsByProjectIdUsersByUserIdSessionsRevokeAll"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/users/{userId}/sessions/revoke-all", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postProjectsByProjectIdUsersByUserIdUnban"] = OperationDescriptor(method: "POST", path: "/projects/{projectId}/users/{userId}/unban", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postRealtimeConsoleToken"] = OperationDescriptor(method: "POST", path: "/realtime/console-token", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postRealtimeEnableAll"] = OperationDescriptor(method: "POST", path: "/realtime/enable-all", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postRealtimeInstall"] = OperationDescriptor(method: "POST", path: "/realtime/install", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postRealtimePublish"] = OperationDescriptor(method: "POST", path: "/realtime/publish", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postRealtimeToken"] = OperationDescriptor(method: "POST", path: "/realtime/token", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postRealtimeUninstall"] = OperationDescriptor(method: "POST", path: "/realtime/uninstall", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postRegions"] = OperationDescriptor(method: "POST", path: "/regions", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
@@ -717,6 +837,7 @@ extension OperationsClient {
         ops["postServicesByServiceIdGitConnect"] = OperationDescriptor(method: "POST", path: "/services/{serviceId}/git/connect", pathParameters: ["serviceId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postServicesByServiceIdPromote"] = OperationDescriptor(method: "POST", path: "/services/{serviceId}/promote", pathParameters: ["serviceId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postServicesByServiceIdRollback"] = OperationDescriptor(method: "POST", path: "/services/{serviceId}/rollback", pathParameters: ["serviceId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postServicesByServiceIdStart"] = OperationDescriptor(method: "POST", path: "/services/{serviceId}/start", pathParameters: ["serviceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postServicesByServiceIdStop"] = OperationDescriptor(method: "POST", path: "/services/{serviceId}/stop", pathParameters: ["serviceId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postSsoOrgByOrgIdConfigure"] = OperationDescriptor(method: "POST", path: "/sso/org/{orgId}/configure", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postSsoOrgByOrgIdConnectionsByConnectionIdCertificates"] = OperationDescriptor(method: "POST", path: "/sso/org/{orgId}/connections/{connectionId}/certificates", pathParameters: ["orgId", "connectionId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
@@ -729,11 +850,13 @@ extension OperationsClient {
         ops["postSsoOrgByOrgIdConnectionsByConnectionIdTest"] = OperationDescriptor(method: "POST", path: "/sso/org/{orgId}/connections/{connectionId}/test", pathParameters: ["orgId", "connectionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postSsoOrgByOrgIdConnectionsByConnectionIdVerifyDomain"] = OperationDescriptor(method: "POST", path: "/sso/org/{orgId}/connections/{connectionId}/verify-domain", pathParameters: ["orgId", "connectionId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postSsoOrgByOrgIdOutsideMembersBlockedByUserIdRestore"] = OperationDescriptor(method: "POST", path: "/sso/org/{orgId}/outside-members/blocked/{userId}/restore", pathParameters: ["orgId", "userId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postSsoSecurityContactConfirm"] = OperationDescriptor(method: "POST", path: "/sso/security-contact/confirm", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postStatusSubscribe"] = OperationDescriptor(method: "POST", path: "/status/subscribe", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postStorageBuckets"] = OperationDescriptor(method: "POST", path: "/storage/buckets", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postStorageBucketsByBucketIdPolicies"] = OperationDescriptor(method: "POST", path: "/storage/buckets/{bucketId}/policies", pathParameters: ["bucketId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postStorageBucketsByBucketIdPoliciesByPolicyIdToggle"] = OperationDescriptor(method: "POST", path: "/storage/buckets/{bucketId}/policies/{policyId}/toggle", pathParameters: ["bucketId", "policyId"], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
         ops["postStorageBucketsByBucketIdPoliciesSimulate"] = OperationDescriptor(method: "POST", path: "/storage/buckets/{bucketId}/policies/simulate", pathParameters: ["bucketId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["postStorageDeleteBatch"] = OperationDescriptor(method: "POST", path: "/storage/delete-batch", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postStorageDownloadUrl"] = OperationDescriptor(method: "POST", path: "/storage/download-url", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postStorageFilesCopy"] = OperationDescriptor(method: "POST", path: "/storage/files/copy", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postStorageFilesDeleteBatch"] = OperationDescriptor(method: "POST", path: "/storage/files/delete-batch", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
@@ -756,11 +879,15 @@ extension OperationsClient {
         ops["postTemplatesInstallPreview"] = OperationDescriptor(method: "POST", path: "/templates/install/preview", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postUsersMeChangePassword"] = OperationDescriptor(method: "POST", path: "/users/me/change-password", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["postUsersMeRequestAccountDelete"] = OperationDescriptor(method: "POST", path: "/users/me/request-account-delete", pathParameters: [], requiredQuery: [], bodyKind: "none", bodyRequired: false, transport: "json")
+        ops["postV1AnalyticsByProjectIdEmbedTokens"] = OperationDescriptor(method: "POST", path: "/v1/analytics/{projectId}/embed-tokens", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postV1AnalyticsEmbedData"] = OperationDescriptor(method: "POST", path: "/v1/analytics/embed/data", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postV1DataByProjectIdByTable"] = OperationDescriptor(method: "POST", path: "/v1/data/{projectId}/{table}", pathParameters: ["projectId", "table"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postV1DataByProjectIdByTableBulk"] = OperationDescriptor(method: "POST", path: "/v1/data/{projectId}/{table}/bulk", pathParameters: ["projectId", "table"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postV1DataByProjectIdByTableQuery"] = OperationDescriptor(method: "POST", path: "/v1/data/{projectId}/{table}/query", pathParameters: ["projectId", "table"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postV1DataByProjectIdTransaction"] = OperationDescriptor(method: "POST", path: "/v1/data/{projectId}/_transaction", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["postV1GraphqlByProjectId"] = OperationDescriptor(method: "POST", path: "/v1/graphql/{projectId}", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["postWebhooksGithub"] = OperationDescriptor(method: "POST", path: "/webhooks/github", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
-        ops["putAiCopilotSessionBySessionIdEditorFiles"] = OperationDescriptor(method: "PUT", path: "/ai/copilot/session/{sessionId}/editor-files", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["putAiVeramentSessionBySessionIdEditorFiles"] = OperationDescriptor(method: "PUT", path: "/ai/verament/session/{sessionId}/editor-files", pathParameters: ["sessionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putAlertRulesByRuleId"] = OperationDescriptor(method: "PUT", path: "/alert-rules/{ruleId}", pathParameters: ["ruleId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["putBillingOrgByOrgIdCreditsAutoTopup"] = OperationDescriptor(method: "PUT", path: "/billing/org/{orgId}/credits/auto-topup", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putBillingOrgByOrgIdFounderWall"] = OperationDescriptor(method: "PUT", path: "/billing/org/{orgId}/founder/wall", pathParameters: ["orgId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
@@ -768,15 +895,22 @@ extension OperationsClient {
         ops["putBucketsByBucketId"] = OperationDescriptor(method: "PUT", path: "/buckets/{bucketId}", pathParameters: ["bucketId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putFunctionsByFunctionIdSchedule"] = OperationDescriptor(method: "PUT", path: "/functions/{functionId}/schedule", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putFunctionsByFunctionIdSource"] = OperationDescriptor(method: "PUT", path: "/functions/{functionId}/source", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["putFunctionsByFunctionIdWebhook"] = OperationDescriptor(method: "PUT", path: "/functions/{functionId}/webhook", pathParameters: ["functionId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putFunctionsSecretsBySecretId"] = OperationDescriptor(method: "PUT", path: "/functions/secrets/{secretId}", pathParameters: ["secretId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putMeConsoleLook"] = OperationDescriptor(method: "PUT", path: "/me/console-look", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putMeEarlyWall"] = OperationDescriptor(method: "PUT", path: "/me/early/wall", pathParameters: [], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["putProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/analytics/dashboards/{dashboardId}/embed", pathParameters: ["projectId", "dashboardId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["putProjectsByProjectIdAuthEmailSender"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/auth/email-sender", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["putProjectsByProjectIdAuthEmailTemplatesByKind"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/auth/email-templates/{kind}", pathParameters: ["projectId", "kind"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putProjectsByProjectIdAuthOauthAppsByProvider"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/auth/oauth-apps/{provider}", pathParameters: ["projectId", "provider"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
+        ops["putProjectsByProjectIdDirectAccessAllowlist"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/direct-access/allowlist", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["putProjectsByProjectIdEnvironmentsPromotionOrder"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/environments/promotion-order", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putProjectsByProjectIdFrontend"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/frontend", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putProjectsByProjectIdGettingStartedHidden"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/getting-started/hidden", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["putProjectsByProjectIdHostingDatabaseAccess"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/hosting/database-access", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["putProjectsByProjectIdMembers"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/members", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putProjectsByProjectIdMembersByUserId"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/members/{userId}", pathParameters: ["projectId", "userId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
+        ops["putProjectsByProjectIdVeramentAutomationCeiling"] = OperationDescriptor(method: "PUT", path: "/projects/{projectId}/verament/automation-ceiling", pathParameters: ["projectId"], requiredQuery: [], bodyKind: "json", bodyRequired: true, transport: "json")
         ops["putSsoOrgByOrgIdConnectionsByConnectionIdBreakGlass"] = OperationDescriptor(method: "PUT", path: "/sso/org/{orgId}/connections/{connectionId}/break-glass", pathParameters: ["orgId", "connectionId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["putSsoOrgByOrgIdConnectionsByConnectionIdGroupMappings"] = OperationDescriptor(method: "PUT", path: "/sso/org/{orgId}/connections/{connectionId}/group-mappings", pathParameters: ["orgId", "connectionId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
         ops["putSsoOrgByOrgIdConnectionsByConnectionIdRequire"] = OperationDescriptor(method: "PUT", path: "/sso/org/{orgId}/connections/{connectionId}/require", pathParameters: ["orgId", "connectionId"], requiredQuery: [], bodyKind: "json", bodyRequired: false, transport: "json")
@@ -895,19 +1029,19 @@ extension OperationsClient {
         "GET /admin/users/{userId}": "platform staff only",
         "PATCH /admin/users/{userId}/admin": "platform staff only",
         "PATCH /admin/users/{userId}/status": "platform staff only",
-        "POST /ai/copilot/deploy": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/deploy/{deployId}/rollback": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/editor/chat": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/export/docker": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/export/terraform/aws": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/export/terraform/gcp": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/export/zip": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/generation/resume": "no typed 2xx application/json response in the spec",
-        "GET /ai/copilot/job/{jobId}/events": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/session/{sessionId}/workspace/approve-scripts": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/session/{sessionId}/workspace/preview/{target}/open": "no typed 2xx application/json response in the spec",
-        "POST /ai/copilot/session/{sessionId}/workspace/preview/reset": "no typed 2xx application/json response in the spec",
-        "GET /ai/copilot/stats": "platform staff only",
+        "POST /ai/verament/deploy": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/deploy/{deployId}/rollback": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/editor/chat": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/export/docker": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/export/terraform/aws": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/export/terraform/gcp": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/export/zip": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/generation/resume": "no typed 2xx application/json response in the spec",
+        "GET /ai/verament/job/{jobId}/events": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/session/{sessionId}/workspace/approve-scripts": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/session/{sessionId}/workspace/preview/{target}/open": "no typed 2xx application/json response in the spec",
+        "POST /ai/verament/session/{sessionId}/workspace/preview/reset": "no typed 2xx application/json response in the spec",
+        "GET /ai/verament/stats": "platform staff only",
         "POST /auth/impersonate/exchange": "platform staff only",
         "POST /auth/impersonate/token": "platform staff only",
         "GET /auth/oauth/{provider}": "no typed 2xx application/json response in the spec",
@@ -917,24 +1051,6 @@ extension OperationsClient {
         "POST /auth/sso/start": "no typed 2xx application/json response in the spec",
         "GET /billing/org/{orgId}/invoices/{invoiceId}/pdf": "no typed 2xx application/json response in the spec",
         "POST /blueprint/frontend-beta": "no typed 2xx application/json response in the spec",
-        "POST /docs/ai-answer": "no typed 2xx application/json response in the spec",
-        "POST /docs/api-endpoints": "platform staff only",
-        "DELETE /docs/api-endpoints/{id}": "platform staff only",
-        "PATCH /docs/api-endpoints/{id}": "platform staff only",
-        "POST /docs/changelog": "platform staff only",
-        "DELETE /docs/changelog/{id}": "platform staff only",
-        "PATCH /docs/changelog/{id}": "platform staff only",
-        "POST /docs/examples": "platform staff only",
-        "DELETE /docs/examples/{id}": "platform staff only",
-        "PATCH /docs/examples/{id}": "platform staff only",
-        "POST /docs/sdk-examples": "platform staff only",
-        "DELETE /docs/sdk-examples/{id}": "platform staff only",
-        "POST /docs/sdks": "platform staff only",
-        "DELETE /docs/sdks/{id}": "platform staff only",
-        "PATCH /docs/sdks/{id}": "platform staff only",
-        "POST /docs/v2/pages": "platform staff only",
-        "DELETE /docs/v2/pages/{id}": "platform staff only",
-        "PATCH /docs/v2/pages/{id}": "platform staff only",
         "POST /enterprise/contracts": "platform staff only",
         "POST /enterprise/contracts/{contractId}/invoice": "platform staff only",
         "POST /enterprise/invoices/{invoiceId}/paid": "platform staff only",
@@ -945,23 +1061,40 @@ extension OperationsClient {
         "DELETE /flags/{key}": "platform staff only",
         "PUT /flags/{key}": "platform staff only",
         "GET /github/oauth/callback": "no typed 2xx application/json response in the spec",
+        "GET /launch-invites/unsubscribe/{token}": "no typed 2xx application/json response in the spec",
+        "POST /launch-invites/unsubscribe/{token}": "no typed 2xx application/json response in the spec",
         "GET /logs/project/{projectId}/stream": "no typed 2xx application/json response in the spec",
         "GET /mcp/oauth/authorize": "no typed 2xx application/json response in the spec",
         "GET /openapi.json": "no typed 2xx application/json response in the spec",
         "GET /openapi/full": "no typed 2xx application/json response in the spec",
+        "GET /projects/{projectId}/auth/accept-invite": "no typed 2xx application/json response in the spec",
+        "POST /projects/{projectId}/auth/accept-invite": "no typed 2xx application/json response in the spec",
         "GET /projects/{projectId}/auth/magic/consume": "no typed 2xx application/json response in the spec",
+        "POST /projects/{projectId}/auth/magic/continue": "no typed 2xx application/json response in the spec",
+        "GET /projects/{projectId}/auth/magic/verify": "no typed 2xx application/json response in the spec",
         "GET /projects/{projectId}/auth/oauth/{provider}/callback": "no typed 2xx application/json response in the spec",
+        "GET /projects/{projectId}/auth/password-reset": "no typed 2xx application/json response in the spec",
+        "POST /projects/{projectId}/auth/password-reset": "no typed 2xx application/json response in the spec",
+        "GET /projects/{projectId}/auth/verify-email": "no typed 2xx application/json response in the spec",
+        "POST /projects/{projectId}/auth/verify-email": "no typed 2xx application/json response in the spec",
+        "POST /projects/{projectId}/documents/{collection}/aggregate": "no typed 2xx application/json response in the spec",
+        "POST /projects/{projectId}/documents/{collection}/distinct": "no typed 2xx application/json response in the spec",
+        "POST /projects/{projectId}/documents/command": "no typed 2xx application/json response in the spec",
         "POST /projects/{projectId}/environments/{envId}/domains": "no typed 2xx application/json response in the spec",
         "POST /projects/{projectId}/infrastructure/restores": "no typed 2xx application/json response in the spec",
         "POST /projects/{projectId}/terminal/exec": "no typed 2xx application/json response in the spec",
         "GET /projects/{projectId}/terminal/sessions": "no typed 2xx application/json response in the spec",
         "GET /saml/{id}/metadata": "no typed 2xx application/json response in the spec",
-        "POST /services/{serviceId}/start": "no typed 2xx application/json response in the spec",
     ]
 
-    /// DELETE /ai/copilot/session/{sessionId}
-    public func deleteAiCopilotSessionBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["deleteAiCopilotSessionBySessionId"]!, path: path, headers: headers)
+    /// DELETE /account/exports/{exportId}
+    public func deleteAccountExportsByExportId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteAccountExportsByExportId"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /ai/verament/session/{sessionId}
+    public func deleteAiVeramentSessionBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteAiVeramentSessionBySessionId"]!, path: path, headers: headers)
     }
 
     /// DELETE /alert-rules/{ruleId}
@@ -1014,6 +1147,16 @@ extension OperationsClient {
         try await callJSON(Self.all["deleteDatabaseWrappersProjectByProjectIdByWrapperId"]!, path: path, query: query, headers: headers)
     }
 
+    /// DELETE /documents/{collection}/indexes/{indexName}
+    public func deleteDocumentsByCollectionIndexesByIndexName(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteDocumentsByCollectionIndexesByIndexName"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /documents/collections/{name}
+    public func deleteDocumentsCollectionsByName(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteDocumentsCollectionsByName"]!, path: path, headers: headers)
+    }
+
     /// DELETE /functions/{functionId}
     public func deleteFunctionsByFunctionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["deleteFunctionsByFunctionId"]!, path: path, headers: headers)
@@ -1022,6 +1165,11 @@ extension OperationsClient {
     /// DELETE /functions/{functionId}/schedule
     public func deleteFunctionsByFunctionIdSchedule(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["deleteFunctionsByFunctionIdSchedule"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /functions/{functionId}/webhook
+    public func deleteFunctionsByFunctionIdWebhook(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteFunctionsByFunctionIdWebhook"]!, path: path, headers: headers)
     }
 
     /// DELETE /functions/secrets/{secretId}
@@ -1069,6 +1217,11 @@ extension OperationsClient {
         try await callJSON(Self.all["deleteOauthOrgByOrgIdProviderByProvider"]!, path: path, headers: headers)
     }
 
+    /// DELETE /orgs/{orgId}
+    public func deleteOrgsByOrgId(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteOrgsByOrgId"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
     /// DELETE /orgs/{orgId}/invites/{inviteId}
     public func deleteOrgsByOrgIdInvitesByInviteId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["deleteOrgsByOrgIdInvitesByInviteId"]!, path: path, headers: headers)
@@ -1094,6 +1247,31 @@ extension OperationsClient {
         try await callJSON(Self.all["deleteProjectsByProjectId"]!, path: path, headers: headers)
     }
 
+    /// DELETE /projects/{projectId}/analytics/charts/{chartId}
+    public func deleteProjectsByProjectIdAnalyticsChartsByChartId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdAnalyticsChartsByChartId"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /projects/{projectId}/analytics/dashboards/{dashboardId}
+    public func deleteProjectsByProjectIdAnalyticsDashboardsByDashboardId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdAnalyticsDashboardsByDashboardId"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /projects/{projectId}/analytics/dashboards/{dashboardId}/embed
+    public func deleteProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /projects/{projectId}/auth/email-sender
+    public func deleteProjectsByProjectIdAuthEmailSender(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdAuthEmailSender"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /projects/{projectId}/auth/email-templates/{kind}
+    public func deleteProjectsByProjectIdAuthEmailTemplatesByKind(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdAuthEmailTemplatesByKind"]!, path: path, headers: headers)
+    }
+
     /// DELETE /projects/{projectId}/auth/oauth-apps/{provider}
     public func deleteProjectsByProjectIdAuthOauthAppsByProvider(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["deleteProjectsByProjectIdAuthOauthAppsByProvider"]!, path: path, headers: headers)
@@ -1109,6 +1287,11 @@ extension OperationsClient {
         try await callJSON(Self.all["deleteProjectsByProjectIdAuthSessionsById"]!, path: path, headers: headers)
     }
 
+    /// DELETE /projects/{projectId}/auth/users/exports/{exportId}
+    public func deleteProjectsByProjectIdAuthUsersExportsByExportId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdAuthUsersExportsByExportId"]!, path: path, headers: headers)
+    }
+
     /// DELETE /projects/{projectId}/branches/{branchName}
     public func deleteProjectsByProjectIdBranchesByBranchName(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["deleteProjectsByProjectIdBranchesByBranchName"]!, path: path, headers: headers)
@@ -1117,6 +1300,26 @@ extension OperationsClient {
     /// DELETE /projects/{projectId}/database/dedicated
     public func deleteProjectsByProjectIdDatabaseDedicated(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["deleteProjectsByProjectIdDatabaseDedicated"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /projects/{projectId}/database/exports/{exportId}
+    public func deleteProjectsByProjectIdDatabaseExportsByExportId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdDatabaseExportsByExportId"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /projects/{projectId}/documents/{collection}/indexes/{indexName}
+    public func deleteProjectsByProjectIdDocumentsByCollectionIndexesByIndexName(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdDocumentsByCollectionIndexesByIndexName"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /projects/{projectId}/documents/collections/{name}
+    public func deleteProjectsByProjectIdDocumentsCollectionsByName(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdDocumentsCollectionsByName"]!, path: path, headers: headers)
+    }
+
+    /// DELETE /projects/{projectId}/documents/rules/{ruleId}
+    public func deleteProjectsByProjectIdDocumentsRulesByRuleId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteProjectsByProjectIdDocumentsRulesByRuleId"]!, path: path, headers: headers)
     }
 
     /// DELETE /projects/{projectId}/env-vars/{envVarId}
@@ -1219,6 +1422,11 @@ extension OperationsClient {
         try await callJSON(Self.all["deleteStorageBucketsByBucketIdPoliciesByPolicyId"]!, path: path, headers: headers)
     }
 
+    /// DELETE /storage/object
+    public func deleteStorageObject(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["deleteStorageObject"]!, body: .json(body), headers: headers)
+    }
+
     /// DELETE /templates/{id}
     public func deleteTemplatesById(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["deleteTemplatesById"]!, path: path, headers: headers)
@@ -1239,144 +1447,19 @@ extension OperationsClient {
         try await callJSON(Self.all["get"]!, headers: headers)
     }
 
+    /// GET /account/exports
+    public func getAccountExports(headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAccountExports"]!, headers: headers)
+    }
+
+    /// GET /account/exports/{exportId}
+    public func getAccountExportsByExportId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAccountExportsByExportId"]!, path: path, headers: headers)
+    }
+
     /// GET /activation/org/{orgId}
     public func getActivationOrgByOrgId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getActivationOrgByOrgId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/autocomplete
-    public func getAiCopilotAutocomplete(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotAutocomplete"]!, query: query, headers: headers)
-    }
-
-    /// GET /ai/copilot/context-summary/{projectId}
-    public func getAiCopilotContextSummaryByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotContextSummaryByProjectId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/credit-status/{projectId}
-    public func getAiCopilotCreditStatusByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotCreditStatusByProjectId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/deploy/{deployId}
-    public func getAiCopilotDeployByDeployId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotDeployByDeployId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/deploy/history/{projectId}
-    public func getAiCopilotDeployHistoryByProjectId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotDeployHistoryByProjectId"]!, path: path, query: query, headers: headers)
-    }
-
-    /// GET /ai/copilot/execution/{executionId}
-    public func getAiCopilotExecutionByExecutionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotExecutionByExecutionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/executions/{sessionId}
-    public func getAiCopilotExecutionsBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotExecutionsBySessionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/git/branches/{sessionId}
-    public func getAiCopilotGitBranchesBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotGitBranchesBySessionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/git/files/{sessionId}
-    public func getAiCopilotGitFilesBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotGitFilesBySessionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/git/log/{sessionId}
-    public func getAiCopilotGitLogBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotGitLogBySessionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/git/status/{sessionId}
-    public func getAiCopilotGitStatusBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotGitStatusBySessionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/job/{jobId}
-    public func getAiCopilotJobByJobId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotJobByJobId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/manifest/{manifestId}
-    public func getAiCopilotManifestByManifestId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotManifestByManifestId"]!, path: path, query: query, headers: headers)
-    }
-
-    /// GET /ai/copilot/metrics/{projectId}
-    public func getAiCopilotMetricsByProjectId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotMetricsByProjectId"]!, path: path, query: query, headers: headers)
-    }
-
-    /// GET /ai/copilot/metrics/org/{orgId}
-    public func getAiCopilotMetricsOrgByOrgId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotMetricsOrgByOrgId"]!, path: path, query: query, headers: headers)
-    }
-
-    /// GET /ai/copilot/models/{projectId}
-    public func getAiCopilotModelsByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotModelsByProjectId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/session/{sessionId}
-    public func getAiCopilotSessionBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotSessionBySessionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/session/{sessionId}/editor-files
-    public func getAiCopilotSessionBySessionIdEditorFiles(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotSessionBySessionIdEditorFiles"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/session/{sessionId}/workspace/export
-    public func getAiCopilotSessionBySessionIdWorkspaceExport(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotSessionBySessionIdWorkspaceExport"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/session/{sessionId}/workspace/status
-    public func getAiCopilotSessionBySessionIdWorkspaceStatus(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotSessionBySessionIdWorkspaceStatus"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/session/{sessionId}/workspace/types
-    public func getAiCopilotSessionBySessionIdWorkspaceTypes(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotSessionBySessionIdWorkspaceTypes"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/sessions/{projectId}
-    public func getAiCopilotSessionsByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotSessionsByProjectId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/usage/{projectId}
-    public func getAiCopilotUsageByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotUsageByProjectId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/usage-org/{orgId}
-    public func getAiCopilotUsageOrgByOrgId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotUsageOrgByOrgId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/version/{versionId}
-    public func getAiCopilotVersionByVersionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotVersionByVersionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/version/{versionId}/diff/{compareVersionId}
-    public func getAiCopilotVersionByVersionIdDiffByCompareVersionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotVersionByVersionIdDiffByCompareVersionId"]!, path: path, headers: headers)
-    }
-
-    /// GET /ai/copilot/versions/{sessionId}
-    public func getAiCopilotVersionsBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getAiCopilotVersionsBySessionId"]!, path: path, headers: headers)
     }
 
     /// GET /ai-usage/org/{orgId}/breakdown
@@ -1412,6 +1495,141 @@ extension OperationsClient {
     /// GET /ai-usage/org/{orgId}/verament
     public func getAiUsageOrgByOrgIdVerament(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getAiUsageOrgByOrgIdVerament"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /ai/verament/autocomplete
+    public func getAiVeramentAutocomplete(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentAutocomplete"]!, query: query, headers: headers)
+    }
+
+    /// GET /ai/verament/context-summary/{projectId}
+    public func getAiVeramentContextSummaryByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentContextSummaryByProjectId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/credit-status/{projectId}
+    public func getAiVeramentCreditStatusByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentCreditStatusByProjectId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/deploy/{deployId}
+    public func getAiVeramentDeployByDeployId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentDeployByDeployId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/deploy/history/{projectId}
+    public func getAiVeramentDeployHistoryByProjectId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentDeployHistoryByProjectId"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /ai/verament/execution/{executionId}
+    public func getAiVeramentExecutionByExecutionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentExecutionByExecutionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/executions/{sessionId}
+    public func getAiVeramentExecutionsBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentExecutionsBySessionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/git/branches/{sessionId}
+    public func getAiVeramentGitBranchesBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentGitBranchesBySessionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/git/files/{sessionId}
+    public func getAiVeramentGitFilesBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentGitFilesBySessionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/git/log/{sessionId}
+    public func getAiVeramentGitLogBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentGitLogBySessionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/git/status/{sessionId}
+    public func getAiVeramentGitStatusBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentGitStatusBySessionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/job/{jobId}
+    public func getAiVeramentJobByJobId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentJobByJobId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/manifest/{manifestId}
+    public func getAiVeramentManifestByManifestId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentManifestByManifestId"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /ai/verament/metrics/{projectId}
+    public func getAiVeramentMetricsByProjectId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentMetricsByProjectId"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /ai/verament/metrics/org/{orgId}
+    public func getAiVeramentMetricsOrgByOrgId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentMetricsOrgByOrgId"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /ai/verament/models/{projectId}
+    public func getAiVeramentModelsByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentModelsByProjectId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/session/{sessionId}
+    public func getAiVeramentSessionBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentSessionBySessionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/session/{sessionId}/editor-files
+    public func getAiVeramentSessionBySessionIdEditorFiles(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentSessionBySessionIdEditorFiles"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/session/{sessionId}/workspace/export
+    public func getAiVeramentSessionBySessionIdWorkspaceExport(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentSessionBySessionIdWorkspaceExport"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/session/{sessionId}/workspace/status
+    public func getAiVeramentSessionBySessionIdWorkspaceStatus(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentSessionBySessionIdWorkspaceStatus"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/session/{sessionId}/workspace/types
+    public func getAiVeramentSessionBySessionIdWorkspaceTypes(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentSessionBySessionIdWorkspaceTypes"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/sessions/{projectId}
+    public func getAiVeramentSessionsByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentSessionsByProjectId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/usage/{projectId}
+    public func getAiVeramentUsageByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentUsageByProjectId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/usage-org/{orgId}
+    public func getAiVeramentUsageOrgByOrgId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentUsageOrgByOrgId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/version/{versionId}
+    public func getAiVeramentVersionByVersionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentVersionByVersionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/version/{versionId}/diff/{compareVersionId}
+    public func getAiVeramentVersionByVersionIdDiffByCompareVersionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentVersionByVersionIdDiffByCompareVersionId"]!, path: path, headers: headers)
+    }
+
+    /// GET /ai/verament/versions/{sessionId}
+    public func getAiVeramentVersionsBySessionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getAiVeramentVersionsBySessionId"]!, path: path, headers: headers)
     }
 
     /// GET /alert-rules/project/{projectId}
@@ -1534,9 +1752,19 @@ extension OperationsClient {
         try await callJSON(Self.all["getBillingOrgByOrgIdCreditsTransactions"]!, path: path, query: query, headers: headers)
     }
 
+    /// GET /billing/org/{orgId}/custom-plan
+    public func getBillingOrgByOrgIdCustomPlan(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getBillingOrgByOrgIdCustomPlan"]!, path: path, headers: headers)
+    }
+
     /// GET /billing/org/{orgId}/founder
     public func getBillingOrgByOrgIdFounder(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getBillingOrgByOrgIdFounder"]!, path: path, headers: headers)
+    }
+
+    /// GET /billing/org/{orgId}/free-org-status
+    public func getBillingOrgByOrgIdFreeOrgStatus(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getBillingOrgByOrgIdFreeOrgStatus"]!, path: path, headers: headers)
     }
 
     /// GET /billing/org/{orgId}/hosting
@@ -1729,79 +1957,24 @@ extension OperationsClient {
         try await callJSON(Self.all["getDeploymentsTokensProjectByProjectId"]!, path: path, query: query, headers: headers)
     }
 
-    /// GET /docs/ai-search
-    public func getDocsAiSearch(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsAiSearch"]!, query: query, headers: headers)
+    /// GET /documents/{collection}/estimatedCount
+    public func getDocumentsByCollectionEstimatedCount(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getDocumentsByCollectionEstimatedCount"]!, path: path, headers: headers)
     }
 
-    /// GET /docs/api-endpoints
-    public func getDocsApiEndpoints(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsApiEndpoints"]!, query: query, headers: headers)
+    /// GET /documents/{collection}/findById/{id}
+    public func getDocumentsByCollectionFindByIdById(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getDocumentsByCollectionFindByIdById"]!, path: path, headers: headers)
     }
 
-    /// GET /docs/api-endpoints/{id}
-    public func getDocsApiEndpointsById(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsApiEndpointsById"]!, path: path, headers: headers)
+    /// GET /documents/{collection}/indexes
+    public func getDocumentsByCollectionIndexes(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getDocumentsByCollectionIndexes"]!, path: path, headers: headers)
     }
 
-    /// GET /docs/categories
-    public func getDocsCategories(headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsCategories"]!, headers: headers)
-    }
-
-    /// GET /docs/changelog
-    public func getDocsChangelog(headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsChangelog"]!, headers: headers)
-    }
-
-    /// GET /docs/changelog/{id}
-    public func getDocsChangelogById(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsChangelogById"]!, path: path, headers: headers)
-    }
-
-    /// GET /docs/examples
-    public func getDocsExamples(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsExamples"]!, query: query, headers: headers)
-    }
-
-    /// GET /docs/examples/{slug}
-    public func getDocsExamplesBySlug(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsExamplesBySlug"]!, path: path, headers: headers)
-    }
-
-    /// GET /docs/project/{projectId}/quickstart
-    public func getDocsProjectByProjectIdQuickstart(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsProjectByProjectIdQuickstart"]!, path: path, headers: headers)
-    }
-
-    /// GET /docs/sdks
-    public func getDocsSdks(headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsSdks"]!, headers: headers)
-    }
-
-    /// GET /docs/sdks/{platform}
-    public func getDocsSdksByPlatform(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsSdksByPlatform"]!, path: path, headers: headers)
-    }
-
-    /// GET /docs/sdks/{sdkId}/examples
-    public func getDocsSdksBySdkIdExamples(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsSdksBySdkIdExamples"]!, path: path, query: query, headers: headers)
-    }
-
-    /// GET /docs/search
-    public func getDocsSearch(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsSearch"]!, query: query, headers: headers)
-    }
-
-    /// GET /docs/v2/pages
-    public func getDocsV2Pages(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsV2Pages"]!, query: query, headers: headers)
-    }
-
-    /// GET /docs/v2/pages/{slug}
-    public func getDocsV2PagesBySlug(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getDocsV2PagesBySlug"]!, path: path, headers: headers)
+    /// GET /documents/collections
+    public func getDocumentsCollections(headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getDocumentsCollections"]!, headers: headers)
     }
 
     /// GET /early/{number}
@@ -1864,6 +2037,16 @@ extension OperationsClient {
         try await callJSON(Self.all["getEntitlementsOrgByOrgId"]!, path: path, headers: headers)
     }
 
+    /// GET /function-jobs
+    public func getFunctionJobs(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getFunctionJobs"]!, query: query, headers: headers)
+    }
+
+    /// GET /function-jobs/{jobId}
+    public func getFunctionJobsByJobId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getFunctionJobsByJobId"]!, path: path, headers: headers)
+    }
+
     /// GET /functions/{functionId}
     public func getFunctionsByFunctionId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getFunctionsByFunctionId"]!, path: path, headers: headers)
@@ -1897,6 +2080,16 @@ extension OperationsClient {
     /// GET /functions/{functionId}/triggers
     public func getFunctionsByFunctionIdTriggers(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getFunctionsByFunctionIdTriggers"]!, path: path, headers: headers)
+    }
+
+    /// GET /functions/{functionId}/webhook
+    public func getFunctionsByFunctionIdWebhook(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getFunctionsByFunctionIdWebhook"]!, path: path, headers: headers)
+    }
+
+    /// GET /functions/{functionId}/webhook/deliveries
+    public func getFunctionsByFunctionIdWebhookDeliveries(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getFunctionsByFunctionIdWebhookDeliveries"]!, path: path, query: query, headers: headers)
     }
 
     /// GET /functions/invocations
@@ -2069,6 +2262,11 @@ extension OperationsClient {
         try await callJSON(Self.all["getMeCreator"]!, headers: headers)
     }
 
+    /// GET /me/invites
+    public func getMeInvites(headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getMeInvites"]!, headers: headers)
+    }
+
     /// GET /metrics/org/{orgId}
     public func getMetricsOrgByOrgId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getMetricsOrgByOrgId"]!, path: path, query: query, headers: headers)
@@ -2142,6 +2340,16 @@ extension OperationsClient {
     /// GET /orgs/{orgId}/access-matrix
     public func getOrgsByOrgIdAccessMatrix(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getOrgsByOrgIdAccessMatrix"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /orgs/{orgId}/access-requests
+    public func getOrgsByOrgIdAccessRequests(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getOrgsByOrgIdAccessRequests"]!, path: path, headers: headers)
+    }
+
+    /// GET /orgs/{orgId}/ai-training
+    public func getOrgsByOrgIdAiTraining(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getOrgsByOrgIdAiTraining"]!, path: path, headers: headers)
     }
 
     /// GET /orgs/{orgId}/blueprint-defaults
@@ -2274,6 +2482,11 @@ extension OperationsClient {
         try await callJSON(Self.all["getPricingAiFeatures"]!, headers: headers)
     }
 
+    /// GET /pricing/catalog
+    public func getPricingCatalog(headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getPricingCatalog"]!, headers: headers)
+    }
+
     /// GET /pricing/compare
     public func getPricingCompare(headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getPricingCompare"]!, headers: headers)
@@ -2300,13 +2513,48 @@ extension OperationsClient {
     }
 
     /// GET /projects/{id}/insights
-    public func getProjectsByIdInsights(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["getProjectsByIdInsights"]!, path: path, query: query, headers: headers)
+    public func getProjectsByIdInsights(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByIdInsights"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{id}/insights/analysis/estimate
+    public func getProjectsByIdInsightsAnalysisEstimate(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByIdInsightsAnalysisEstimate"]!, path: path, headers: headers)
     }
 
     /// GET /projects/{projectId}
     public func getProjectsByProjectId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getProjectsByProjectId"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/analytics/charts
+    public func getProjectsByProjectIdAnalyticsCharts(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAnalyticsCharts"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/analytics/charts/{chartId}
+    public func getProjectsByProjectIdAnalyticsChartsByChartId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAnalyticsChartsByChartId"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/analytics/dashboards
+    public func getProjectsByProjectIdAnalyticsDashboards(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAnalyticsDashboards"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/analytics/dashboards/{dashboardId}
+    public func getProjectsByProjectIdAnalyticsDashboardsByDashboardId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAnalyticsDashboardsByDashboardId"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/analytics/dashboards/{dashboardId}/embed
+    public func getProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/analytics/usage
+    public func getProjectsByProjectIdAnalyticsUsage(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAnalyticsUsage"]!, path: path, headers: headers)
     }
 
     /// GET /projects/{projectId}/api-keys
@@ -2317,6 +2565,26 @@ extension OperationsClient {
     /// GET /projects/{projectId}/auth/activity
     public func getProjectsByProjectIdAuthActivity(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getProjectsByProjectIdAuthActivity"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/auth/admin/users/{userId}
+    public func getProjectsByProjectIdAuthAdminUsersByUserId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAuthAdminUsersByUserId"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/auth/email-sender
+    public func getProjectsByProjectIdAuthEmailSender(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAuthEmailSender"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/auth/email-templates
+    public func getProjectsByProjectIdAuthEmailTemplates(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAuthEmailTemplates"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/auth/magic/continue
+    public func getProjectsByProjectIdAuthMagicContinue(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAuthMagicContinue"]!, path: path, query: query, headers: headers)
     }
 
     /// GET /projects/{projectId}/auth/me
@@ -2344,6 +2612,21 @@ extension OperationsClient {
         try await callJSON(Self.all["getProjectsByProjectIdAuthSettings"]!, path: path, headers: headers)
     }
 
+    /// GET /projects/{projectId}/auth/users/exports
+    public func getProjectsByProjectIdAuthUsersExports(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAuthUsersExports"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/auth/users/exports/{exportId}
+    public func getProjectsByProjectIdAuthUsersExportsByExportId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAuthUsersExportsByExportId"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/auth/.well-known/jwks.json
+    public func getProjectsByProjectIdAuthWellKnownJwksJson(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdAuthWellKnownJwksJson"]!, path: path, headers: headers)
+    }
+
     /// GET /projects/{projectId}/branches
     public func getProjectsByProjectIdBranches(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getProjectsByProjectIdBranches"]!, path: path, headers: headers)
@@ -2369,9 +2652,49 @@ extension OperationsClient {
         try await callJSON(Self.all["getProjectsByProjectIdDatabaseDedicatedStatus"]!, path: path, headers: headers)
     }
 
+    /// GET /projects/{projectId}/database/exports
+    public func getProjectsByProjectIdDatabaseExports(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdDatabaseExports"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/database/exports/{exportId}
+    public func getProjectsByProjectIdDatabaseExportsByExportId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdDatabaseExportsByExportId"]!, path: path, headers: headers)
+    }
+
     /// GET /projects/{projectId}/deletion-preview
     public func getProjectsByProjectIdDeletionPreview(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getProjectsByProjectIdDeletionPreview"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/direct-access
+    public func getProjectsByProjectIdDirectAccess(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdDirectAccess"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/documents/{collection}/estimatedCount
+    public func getProjectsByProjectIdDocumentsByCollectionEstimatedCount(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdDocumentsByCollectionEstimatedCount"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/documents/{collection}/findById/{id}
+    public func getProjectsByProjectIdDocumentsByCollectionFindByIdById(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdDocumentsByCollectionFindByIdById"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/documents/{collection}/indexes
+    public func getProjectsByProjectIdDocumentsByCollectionIndexes(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdDocumentsByCollectionIndexes"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/documents/collections
+    public func getProjectsByProjectIdDocumentsCollections(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdDocumentsCollections"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/documents/rules
+    public func getProjectsByProjectIdDocumentsRules(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdDocumentsRules"]!, path: path, headers: headers)
     }
 
     /// GET /projects/{projectId}/env-vars
@@ -2432,6 +2755,16 @@ extension OperationsClient {
     /// GET /projects/{projectId}/github/tracked-repos
     public func getProjectsByProjectIdGithubTrackedRepos(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getProjectsByProjectIdGithubTrackedRepos"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/graphql/schema
+    public func getProjectsByProjectIdGraphqlSchema(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdGraphqlSchema"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/hosting/database-access
+    public func getProjectsByProjectIdHostingDatabaseAccess(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdHostingDatabaseAccess"]!, path: path, headers: headers)
     }
 
     /// GET /projects/{projectId}/infrastructure
@@ -2542,6 +2875,11 @@ extension OperationsClient {
     /// GET /projects/{projectId}/users/stats
     public func getProjectsByProjectIdUsersStats(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getProjectsByProjectIdUsersStats"]!, path: path, headers: headers)
+    }
+
+    /// GET /projects/{projectId}/verament/automation-ceiling
+    public func getProjectsByProjectIdVeramentAutomationCeiling(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getProjectsByProjectIdVeramentAutomationCeiling"]!, path: path, headers: headers)
     }
 
     /// GET /projects/slug-available
@@ -2677,6 +3015,11 @@ extension OperationsClient {
     /// GET /security/variables/project/{projectId}
     public func getSecurityVariablesProjectByProjectId(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getSecurityVariablesProjectByProjectId"]!, path: path, query: query, headers: headers)
+    }
+
+    /// GET /services/always-on-price
+    public func getServicesAlwaysOnPrice(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getServicesAlwaysOnPrice"]!, query: query, headers: headers)
     }
 
     /// GET /services/{serviceId}
@@ -2834,6 +3177,11 @@ extension OperationsClient {
         try await callJSON(Self.all["getStorageFilesByBucketIdMetadata"]!, path: path, query: query, headers: headers)
     }
 
+    /// GET /storage/list
+    public func getStorageList(query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getStorageList"]!, query: query, headers: headers)
+    }
+
     /// GET /storage/multipart/list-pending
     public func getStorageMultipartListPending(headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getStorageMultipartListPending"]!, headers: headers)
@@ -2874,6 +3222,11 @@ extension OperationsClient {
         try await callJSON(Self.all["getUsersMePreferences"]!, headers: headers)
     }
 
+    /// GET /v1/analytics/embed/{dashboardId}
+    public func getV1AnalyticsEmbedByDashboardId(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["getV1AnalyticsEmbedByDashboardId"]!, path: path, headers: headers)
+    }
+
     /// GET /v1/data/{projectId}/{table}
     public func getV1DataByProjectIdByTable(path: [String: String], query: [String: JSONValue] = [:], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["getV1DataByProjectIdByTable"]!, path: path, query: query, headers: headers)
@@ -2909,9 +3262,9 @@ extension OperationsClient {
         try await callJSON(Self.all["getWellKnownOauthAuthorizationServer"]!, headers: headers)
     }
 
-    /// PATCH /ai/copilot/session/{sessionId}
-    public func patchAiCopilotSessionBySessionId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["patchAiCopilotSessionBySessionId"]!, path: path, body: .json(body), headers: headers)
+    /// PATCH /ai/verament/session/{sessionId}
+    public func patchAiVeramentSessionBySessionId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["patchAiVeramentSessionBySessionId"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// PATCH /auth/me
@@ -2979,6 +3332,11 @@ extension OperationsClient {
         try await callJSON(Self.all["patchOrgsByOrgId"]!, path: path, body: .json(body), headers: headers)
     }
 
+    /// PATCH /orgs/{orgId}/ai-training
+    public func patchOrgsByOrgIdAiTraining(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["patchOrgsByOrgIdAiTraining"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// PATCH /orgs/{orgId}/blueprint-defaults
     public func patchOrgsByOrgIdBlueprintDefaults(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["patchOrgsByOrgIdBlueprintDefaults"]!, path: path, body: .json(body), headers: headers)
@@ -3014,9 +3372,24 @@ extension OperationsClient {
         try await callJSON(Self.all["patchProjectsByProjectId"]!, path: path, body: .json(body), headers: headers)
     }
 
+    /// PATCH /projects/{projectId}/analytics/charts/{chartId}
+    public func patchProjectsByProjectIdAnalyticsChartsByChartId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["patchProjectsByProjectIdAnalyticsChartsByChartId"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// PATCH /projects/{projectId}/analytics/dashboards/{dashboardId}
+    public func patchProjectsByProjectIdAnalyticsDashboardsByDashboardId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["patchProjectsByProjectIdAnalyticsDashboardsByDashboardId"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// PATCH /projects/{projectId}/api-keys/{keyId}
     public func patchProjectsByProjectIdApiKeysByKeyId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["patchProjectsByProjectIdApiKeysByKeyId"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// PATCH /projects/{projectId}/auth/email-sender
+    public func patchProjectsByProjectIdAuthEmailSender(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["patchProjectsByProjectIdAuthEmailSender"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// PATCH /projects/{projectId}/auth/settings
@@ -3119,209 +3492,224 @@ extension OperationsClient {
         try await callJSON(Self.all["patchV1DataByProjectIdByTableById"]!, path: path, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/alert-rule-suggestion
-    public func postAiCopilotAlertRuleSuggestion(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotAlertRuleSuggestion"]!, body: .json(body), headers: headers)
+    /// POST /access-requests
+    public func postAccessRequests(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAccessRequests"]!, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/alert-rule-suggestion/estimate
-    public func postAiCopilotAlertRuleSuggestionEstimate(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotAlertRuleSuggestionEstimate"]!, body: .json(body), headers: headers)
+    /// POST /account/exports
+    public func postAccountExports(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAccountExports"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/chat
-    public func postAiCopilotChat(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotChat"]!, body: .json(body), headers: headers)
+    /// POST /account/exports/{exportId}/download-url
+    public func postAccountExportsByExportIdDownloadUrl(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAccountExportsByExportIdDownloadUrl"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/chat/stream
-    public func postAiCopilotChatStream(headers: [String: String] = [:]) async throws -> FunctionResponse {
-        try await call(Self.all["postAiCopilotChatStream"]!, headers: headers)
+    /// POST /ai/verament/alert-rule-suggestion
+    public func postAiVeramentAlertRuleSuggestion(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentAlertRuleSuggestion"]!, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/execute
-    public func postAiCopilotExecute(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotExecute"]!, body: .json(body), headers: headers)
+    /// POST /ai/verament/alert-rule-suggestion/estimate
+    public func postAiVeramentAlertRuleSuggestionEstimate(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentAlertRuleSuggestionEstimate"]!, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/execution/{executionId}/pause
-    public func postAiCopilotExecutionByExecutionIdPause(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotExecutionByExecutionIdPause"]!, path: path, headers: headers)
+    /// POST /ai/verament/chat
+    public func postAiVeramentChat(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentChat"]!, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/execution/{executionId}/resume
-    public func postAiCopilotExecutionByExecutionIdResume(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotExecutionByExecutionIdResume"]!, path: path, body: .json(body), headers: headers)
+    /// POST /ai/verament/chat/stream
+    public func postAiVeramentChatStream(headers: [String: String] = [:]) async throws -> FunctionResponse {
+        try await call(Self.all["postAiVeramentChatStream"]!, headers: headers)
     }
 
-    /// POST /ai/copilot/execution/{executionId}/rollback
-    public func postAiCopilotExecutionByExecutionIdRollback(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotExecutionByExecutionIdRollback"]!, path: path, body: .json(body), headers: headers)
+    /// POST /ai/verament/execute
+    public func postAiVeramentExecute(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentExecute"]!, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/export/{versionId}
-    public func postAiCopilotExportByVersionId(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotExportByVersionId"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/execution/{executionId}/pause
+    public func postAiVeramentExecutionByExecutionIdPause(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentExecutionByExecutionIdPause"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/export/github
-    public func postAiCopilotExportGithub(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotExportGithub"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/execution/{executionId}/resume
+    public func postAiVeramentExecutionByExecutionIdResume(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentExecutionByExecutionIdResume"]!, path: path, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/feedback
-    public func postAiCopilotFeedback(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotFeedback"]!, body: .json(body), headers: headers)
+    /// POST /ai/verament/execution/{executionId}/rollback
+    public func postAiVeramentExecutionByExecutionIdRollback(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentExecutionByExecutionIdRollback"]!, path: path, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/generation/{manifestId}/cancel
-    public func postAiCopilotGenerationByManifestIdCancel(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotGenerationByManifestIdCancel"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/export/{versionId}
+    public func postAiVeramentExportByVersionId(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentExportByVersionId"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/git/branch
-    public func postAiCopilotGitBranch(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotGitBranch"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/export/github
+    public func postAiVeramentExportGithub(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentExportGithub"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/git/clone
-    public func postAiCopilotGitClone(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotGitClone"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/feedback
+    public func postAiVeramentFeedback(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentFeedback"]!, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/git/commit
-    public func postAiCopilotGitCommit(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotGitCommit"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/generation/{manifestId}/cancel
+    public func postAiVeramentGenerationByManifestIdCancel(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentGenerationByManifestIdCancel"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/git/init
-    public func postAiCopilotGitInit(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotGitInit"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/git/branch
+    public func postAiVeramentGitBranch(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentGitBranch"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/git/pull
-    public func postAiCopilotGitPull(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotGitPull"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/git/clone
+    public func postAiVeramentGitClone(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentGitClone"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/git/push
-    public func postAiCopilotGitPush(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotGitPush"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/git/commit
+    public func postAiVeramentGitCommit(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentGitCommit"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/git/write
-    public func postAiCopilotGitWrite(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotGitWrite"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/git/init
+    public func postAiVeramentGitInit(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentGitInit"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/job
-    public func postAiCopilotJob(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotJob"]!, body: .json(body), headers: headers)
+    /// POST /ai/verament/git/pull
+    public func postAiVeramentGitPull(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentGitPull"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/job/{jobId}/cancel
-    public func postAiCopilotJobByJobIdCancel(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotJobByJobIdCancel"]!, path: path, headers: headers)
+    /// POST /ai/verament/git/push
+    public func postAiVeramentGitPush(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentGitPush"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/job/{jobId}/retry
-    public func postAiCopilotJobByJobIdRetry(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotJobByJobIdRetry"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/git/write
+    public func postAiVeramentGitWrite(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentGitWrite"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/manifest/{manifestId}/pause
-    public func postAiCopilotManifestByManifestIdPause(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotManifestByManifestIdPause"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    /// POST /ai/verament/job
+    public func postAiVeramentJob(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentJob"]!, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/memories/{memoryId}/promote
-    public func postAiCopilotMemoriesByMemoryIdPromote(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotMemoriesByMemoryIdPromote"]!, path: path, headers: headers)
+    /// POST /ai/verament/job/{jobId}/cancel
+    public func postAiVeramentJobByJobIdCancel(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentJobByJobIdCancel"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/rate/{messageId}
-    public func postAiCopilotRateByMessageId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotRateByMessageId"]!, path: path, body: .json(body), headers: headers)
+    /// POST /ai/verament/job/{jobId}/retry
+    public func postAiVeramentJobByJobIdRetry(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentJobByJobIdRetry"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/artifact-body
-    public func postAiCopilotSessionBySessionIdArtifactBody(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdArtifactBody"]!, path: path, body: .json(body), headers: headers)
+    /// POST /ai/verament/manifest/{manifestId}/pause
+    public func postAiVeramentManifestByManifestIdPause(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentManifestByManifestIdPause"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/brainstorm/stop
-    public func postAiCopilotSessionBySessionIdBrainstormStop(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdBrainstormStop"]!, path: path, headers: headers)
+    /// POST /ai/verament/memories/{memoryId}/promote
+    public func postAiVeramentMemoriesByMemoryIdPromote(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentMemoriesByMemoryIdPromote"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/env
-    public func postAiCopilotSessionBySessionIdWorkspaceEnv(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceEnv"]!, path: path, headers: headers)
+    /// POST /ai/verament/rate/{messageId}
+    public func postAiVeramentRateByMessageId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentRateByMessageId"]!, path: path, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/fix
-    public func postAiCopilotSessionBySessionIdWorkspaceFix(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceFix"]!, path: path, body: .json(body), headers: headers)
+    /// POST /ai/verament/session/{sessionId}/artifact-body
+    public func postAiVeramentSessionBySessionIdArtifactBody(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdArtifactBody"]!, path: path, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/heartbeat
-    public func postAiCopilotSessionBySessionIdWorkspaceHeartbeat(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceHeartbeat"]!, path: path, headers: headers)
+    /// POST /ai/verament/session/{sessionId}/brainstorm/stop
+    public func postAiVeramentSessionBySessionIdBrainstormStop(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdBrainstormStop"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/install
-    public func postAiCopilotSessionBySessionIdWorkspaceInstall(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceInstall"]!, path: path, headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/env
+    public func postAiVeramentSessionBySessionIdWorkspaceEnv(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceEnv"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/prepare
-    public func postAiCopilotSessionBySessionIdWorkspacePrepare(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspacePrepare"]!, path: path, body: .json(body), headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/fix
+    public func postAiVeramentSessionBySessionIdWorkspaceFix(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceFix"]!, path: path, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/release
-    public func postAiCopilotSessionBySessionIdWorkspaceRelease(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceRelease"]!, path: path, headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/heartbeat
+    public func postAiVeramentSessionBySessionIdWorkspaceHeartbeat(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceHeartbeat"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/repairs/apply
-    public func postAiCopilotSessionBySessionIdWorkspaceRepairsApply(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceRepairsApply"]!, path: path, headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/install
+    public func postAiVeramentSessionBySessionIdWorkspaceInstall(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceInstall"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/restore
-    public func postAiCopilotSessionBySessionIdWorkspaceRestore(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceRestore"]!, path: path, body: .json(body), headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/prepare
+    public func postAiVeramentSessionBySessionIdWorkspacePrepare(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspacePrepare"]!, path: path, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/run
-    public func postAiCopilotSessionBySessionIdWorkspaceRun(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceRun"]!, path: path, headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/release
+    public func postAiVeramentSessionBySessionIdWorkspaceRelease(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceRelease"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/session/{sessionId}/workspace/stop
-    public func postAiCopilotSessionBySessionIdWorkspaceStop(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessionBySessionIdWorkspaceStop"]!, path: path, headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/repairs/apply
+    public func postAiVeramentSessionBySessionIdWorkspaceRepairsApply(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceRepairsApply"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/sessions
-    public func postAiCopilotSessions(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotSessions"]!, body: .json(body), headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/restore
+    public func postAiVeramentSessionBySessionIdWorkspaceRestore(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceRestore"]!, path: path, body: .json(body), headers: headers)
     }
 
-    /// POST /ai/copilot/table-filters
-    public func postAiCopilotTableFilters(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotTableFilters"]!, body: .json(body), headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/run
+    public func postAiVeramentSessionBySessionIdWorkspaceRun(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceRun"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/table-filters/estimate
-    public func postAiCopilotTableFiltersEstimate(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotTableFiltersEstimate"]!, body: .json(body), headers: headers)
+    /// POST /ai/verament/session/{sessionId}/workspace/stop
+    public func postAiVeramentSessionBySessionIdWorkspaceStop(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessionBySessionIdWorkspaceStop"]!, path: path, headers: headers)
     }
 
-    /// POST /ai/copilot/training-consent/{sessionId}
-    public func postAiCopilotTrainingConsentBySessionId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postAiCopilotTrainingConsentBySessionId"]!, path: path, body: .json(body), headers: headers)
+    /// POST /ai/verament/sessions
+    public func postAiVeramentSessions(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentSessions"]!, body: .json(body), headers: headers)
+    }
+
+    /// POST /ai/verament/table-filters
+    public func postAiVeramentTableFilters(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentTableFilters"]!, body: .json(body), headers: headers)
+    }
+
+    /// POST /ai/verament/table-filters/estimate
+    public func postAiVeramentTableFiltersEstimate(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentTableFiltersEstimate"]!, body: .json(body), headers: headers)
+    }
+
+    /// POST /ai/verament/training-consent/{sessionId}
+    public func postAiVeramentTrainingConsentBySessionId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAiVeramentTrainingConsentBySessionId"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// POST /alert-rules/project/{projectId}
@@ -3412,6 +3800,11 @@ extension OperationsClient {
     /// POST /auth/mfa/regenerate-codes
     public func postAuthMfaRegenerateCodes(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postAuthMfaRegenerateCodes"]!, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /auth/mfa/unlock
+    public func postAuthMfaUnlock(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postAuthMfaUnlock"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
     /// POST /auth/mfa/verify
@@ -3569,6 +3962,16 @@ extension OperationsClient {
         try await callJSON(Self.all["postBillingOrgByOrgIdCreditsPurchase"]!, path: path, body: .json(body), headers: headers)
     }
 
+    /// POST /billing/org/{orgId}/custom-plan/change
+    public func postBillingOrgByOrgIdCustomPlanChange(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postBillingOrgByOrgIdCustomPlanChange"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /billing/org/{orgId}/custom-plan/preview
+    public func postBillingOrgByOrgIdCustomPlanPreview(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postBillingOrgByOrgIdCustomPlanPreview"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// POST /billing/org/{orgId}/pause
     public func postBillingOrgByOrgIdPause(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postBillingOrgByOrgIdPause"]!, path: path, headers: headers)
@@ -3674,14 +4077,104 @@ extension OperationsClient {
         try await callJSON(Self.all["postDeploymentsTrigger"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /docs/feedback
-    public func postDocsFeedback(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postDocsFeedback"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /documents/{collection}/aggregate
+    public func postDocumentsByCollectionAggregate(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionAggregate"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /docs/search-click
-    public func postDocsSearchClick(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postDocsSearchClick"]!, body: body.map(OperationBody.json), headers: headers)
+    /// POST /documents/{collection}/bulkWrite
+    public func postDocumentsByCollectionBulkWrite(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionBulkWrite"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/count
+    public func postDocumentsByCollectionCount(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionCount"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/deleteMany
+    public func postDocumentsByCollectionDeleteMany(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionDeleteMany"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/deleteOne
+    public func postDocumentsByCollectionDeleteOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionDeleteOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/distinct
+    public func postDocumentsByCollectionDistinct(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionDistinct"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/find
+    public func postDocumentsByCollectionFind(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionFind"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/findOne
+    public func postDocumentsByCollectionFindOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionFindOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/findOneAndDelete
+    public func postDocumentsByCollectionFindOneAndDelete(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionFindOneAndDelete"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/findOneAndReplace
+    public func postDocumentsByCollectionFindOneAndReplace(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionFindOneAndReplace"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/findOneAndUpdate
+    public func postDocumentsByCollectionFindOneAndUpdate(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionFindOneAndUpdate"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/indexes
+    public func postDocumentsByCollectionIndexes(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionIndexes"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/insertMany
+    public func postDocumentsByCollectionInsertMany(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionInsertMany"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/insertOne
+    public func postDocumentsByCollectionInsertOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionInsertOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/replaceOne
+    public func postDocumentsByCollectionReplaceOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionReplaceOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/updateMany
+    public func postDocumentsByCollectionUpdateMany(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionUpdateMany"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/{collection}/updateOne
+    public func postDocumentsByCollectionUpdateOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsByCollectionUpdateOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/collections
+    public func postDocumentsCollections(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsCollections"]!, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/collections/{name}/rename
+    public func postDocumentsCollectionsByNameRename(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsCollectionsByNameRename"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /documents/command
+    public func postDocumentsCommand(headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postDocumentsCommand"]!, headers: headers)
     }
 
     /// POST /enterprise/inquire
@@ -3699,6 +4192,16 @@ extension OperationsClient {
         try await callJSON(Self.all["postEntitlementsOrgByOrgIdCheck"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
+    /// POST /function-jobs/{jobId}/cancel
+    public func postFunctionJobsByJobIdCancel(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postFunctionJobsByJobIdCancel"]!, path: path, headers: headers)
+    }
+
+    /// POST /function-jobs/{jobId}/progress
+    public func postFunctionJobsByJobIdProgress(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postFunctionJobsByJobIdProgress"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
     /// POST /functions
     public func postFunctions(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postFunctions"]!, body: .json(body), headers: headers)
@@ -3709,9 +4212,19 @@ extension OperationsClient {
         try await callJSON(Self.all["postFunctionsByFunctionIdOrNameInvoke"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
+    /// POST /functions/{functionIdOrName}/jobs
+    public func postFunctionsByFunctionIdOrNameJobs(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postFunctionsByFunctionIdOrNameJobs"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
     /// POST /functions/{functionId}/triggers
     public func postFunctionsByFunctionIdTriggers(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postFunctionsByFunctionIdTriggers"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /functions/{functionId}/webhook/rotate
+    public func postFunctionsByFunctionIdWebhookRotate(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postFunctionsByFunctionIdWebhookRotate"]!, path: path, headers: headers)
     }
 
     /// POST /functions/secrets
@@ -3732,6 +4245,11 @@ extension OperationsClient {
     /// POST /generated/{table}/query
     public func postGeneratedByTableQuery(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postGeneratedByTableQuery"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /generated/_transaction
+    public func postGeneratedTransaction(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postGeneratedTransaction"]!, body: .json(body), headers: headers)
     }
 
     /// POST /incidents
@@ -3814,11 +4332,6 @@ extension OperationsClient {
         try await callJSON(Self.all["postMongodbByCollectionAggregate"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /mongodb/{collection}/aggregate/cursor
-    public func postMongodbByCollectionAggregateCursor(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postMongodbByCollectionAggregateCursor"]!, path: path, body: body.map(OperationBody.json), headers: headers)
-    }
-
     /// POST /mongodb/{collection}/bulkWrite
     public func postMongodbByCollectionBulkWrite(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postMongodbByCollectionBulkWrite"]!, path: path, body: body.map(OperationBody.json), headers: headers)
@@ -3827,16 +4340,6 @@ extension OperationsClient {
     /// POST /mongodb/{collection}/count
     public func postMongodbByCollectionCount(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postMongodbByCollectionCount"]!, path: path, body: body.map(OperationBody.json), headers: headers)
-    }
-
-    /// POST /mongodb/{collection}/cursor/{cursorId}/close
-    public func postMongodbByCollectionCursorByCursorIdClose(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postMongodbByCollectionCursorByCursorIdClose"]!, path: path, headers: headers)
-    }
-
-    /// POST /mongodb/{collection}/cursor/{cursorId}/next
-    public func postMongodbByCollectionCursorByCursorIdNext(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postMongodbByCollectionCursorByCursorIdNext"]!, path: path, headers: headers)
     }
 
     /// POST /mongodb/{collection}/deleteMany
@@ -3857,11 +4360,6 @@ extension OperationsClient {
     /// POST /mongodb/{collection}/find
     public func postMongodbByCollectionFind(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postMongodbByCollectionFind"]!, path: path, body: body.map(OperationBody.json), headers: headers)
-    }
-
-    /// POST /mongodb/{collection}/find/cursor
-    public func postMongodbByCollectionFindCursor(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postMongodbByCollectionFindCursor"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
     /// POST /mongodb/{collection}/findOne
@@ -3959,9 +4457,29 @@ extension OperationsClient {
         try await callJSON(Self.all["postOrgs"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
+    /// POST /orgs/{orgId}/access-requests/{requestId}/approve
+    public func postOrgsByOrgIdAccessRequestsByRequestIdApprove(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postOrgsByOrgIdAccessRequestsByRequestIdApprove"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /orgs/{orgId}/access-requests/{requestId}/decline
+    public func postOrgsByOrgIdAccessRequestsByRequestIdDecline(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postOrgsByOrgIdAccessRequestsByRequestIdDecline"]!, path: path, headers: headers)
+    }
+
+    /// POST /orgs/{orgId}/access-requests/decline-all
+    public func postOrgsByOrgIdAccessRequestsDeclineAll(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postOrgsByOrgIdAccessRequestsDeclineAll"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// POST /orgs/{orgId}/change-requests
     public func postOrgsByOrgIdChangeRequests(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postOrgsByOrgIdChangeRequests"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /orgs/{orgId}/invites/{inviteId}/link
+    public func postOrgsByOrgIdInvitesByInviteIdLink(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postOrgsByOrgIdInvitesByInviteIdLink"]!, path: path, headers: headers)
     }
 
     /// POST /orgs/{orgId}/invites/{inviteId}/resend
@@ -4059,6 +4577,46 @@ extension OperationsClient {
         try await callJSON(Self.all["postProjects"]!, body: .json(body), headers: headers)
     }
 
+    /// POST /projects/{id}/insights/analysis
+    public func postProjectsByIdInsightsAnalysis(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByIdInsightsAnalysis"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/analytics/charts
+    public func postProjectsByProjectIdAnalyticsCharts(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAnalyticsCharts"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/analytics/charts/{chartId}/run
+    public func postProjectsByProjectIdAnalyticsChartsByChartIdRun(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAnalyticsChartsByChartIdRun"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/analytics/dashboards
+    public func postProjectsByProjectIdAnalyticsDashboards(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAnalyticsDashboards"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/analytics/dashboards/{dashboardId}/data
+    public func postProjectsByProjectIdAnalyticsDashboardsByDashboardIdData(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAnalyticsDashboardsByDashboardIdData"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/analytics/dashboards/{dashboardId}/embed/check
+    public func postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedCheck(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedCheck"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/analytics/dashboards/{dashboardId}/embed/publish
+    public func postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedPublish(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedPublish"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/analytics/dashboards/{dashboardId}/embed/revoke
+    public func postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedRevoke(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbedRevoke"]!, path: path, headers: headers)
+    }
+
     /// POST /projects/{projectId}/api-keys
     public func postProjectsByProjectIdApiKeys(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdApiKeys"]!, path: path, body: .json(body), headers: headers)
@@ -4084,6 +4642,21 @@ extension OperationsClient {
         try await callJSON(Self.all["postProjectsByProjectIdApiKeysSplit"]!, path: path, headers: headers)
     }
 
+    /// POST /projects/{projectId}/auth/admin/invite
+    public func postProjectsByProjectIdAuthAdminInvite(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthAdminInvite"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/auth/email-sender/test
+    public func postProjectsByProjectIdAuthEmailSenderTest(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthEmailSenderTest"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/auth/email-templates/{kind}/preview
+    public func postProjectsByProjectIdAuthEmailTemplatesByKindPreview(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthEmailTemplatesByKindPreview"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// POST /projects/{projectId}/auth/forgot-password
     public func postProjectsByProjectIdAuthForgotPassword(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdAuthForgotPassword"]!, path: path, body: .json(body), headers: headers)
@@ -4102,6 +4675,11 @@ extension OperationsClient {
     /// POST /projects/{projectId}/auth/magic/send
     public func postProjectsByProjectIdAuthMagicSend(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdAuthMagicSend"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/auth/magic/token
+    public func postProjectsByProjectIdAuthMagicToken(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthMagicToken"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// POST /projects/{projectId}/auth/mfa/disable
@@ -4124,6 +4702,11 @@ extension OperationsClient {
         try await callJSON(Self.all["postProjectsByProjectIdAuthMfaRegenerateCodes"]!, path: path, body: .json(body), headers: headers)
     }
 
+    /// POST /projects/{projectId}/auth/mfa/step-up
+    public func postProjectsByProjectIdAuthMfaStepUp(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthMfaStepUp"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// POST /projects/{projectId}/auth/mfa/verify
     public func postProjectsByProjectIdAuthMfaVerify(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdAuthMfaVerify"]!, path: path, body: .json(body), headers: headers)
@@ -4137,6 +4720,11 @@ extension OperationsClient {
     /// POST /projects/{projectId}/auth/oauth/token
     public func postProjectsByProjectIdAuthOauthToken(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdAuthOauthToken"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/auth/password/change
+    public func postProjectsByProjectIdAuthPasswordChange(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthPasswordChange"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// POST /projects/{projectId}/auth/refresh
@@ -4159,14 +4747,29 @@ extension OperationsClient {
         try await callJSON(Self.all["postProjectsByProjectIdAuthSyncUsers"]!, path: path, headers: headers)
     }
 
+    /// POST /projects/{projectId}/auth/users/exports
+    public func postProjectsByProjectIdAuthUsersExports(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthUsersExports"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/auth/users/exports/{exportId}/download-url
+    public func postProjectsByProjectIdAuthUsersExportsByExportIdDownloadUrl(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthUsersExportsByExportIdDownloadUrl"]!, path: path, headers: headers)
+    }
+
+    /// POST /projects/{projectId}/auth/verify
+    public func postProjectsByProjectIdAuthVerify(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthVerify"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// POST /projects/{projectId}/auth/verify-email/confirm
     public func postProjectsByProjectIdAuthVerifyEmailConfirm(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdAuthVerifyEmailConfirm"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// POST /projects/{projectId}/auth/verify-email/send
-    public func postProjectsByProjectIdAuthVerifyEmailSend(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postProjectsByProjectIdAuthVerifyEmailSend"]!, path: path, headers: headers)
+    public func postProjectsByProjectIdAuthVerifyEmailSend(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdAuthVerifyEmailSend"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
     /// POST /projects/{projectId}/branches
@@ -4184,9 +4787,124 @@ extension OperationsClient {
         try await callJSON(Self.all["postProjectsByProjectIdDatabaseDedicatedRestart"]!, path: path, headers: headers)
     }
 
+    /// POST /projects/{projectId}/database/exports
+    public func postProjectsByProjectIdDatabaseExports(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDatabaseExports"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/database/exports/{exportId}/download-url
+    public func postProjectsByProjectIdDatabaseExportsByExportIdDownloadUrl(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDatabaseExportsByExportIdDownloadUrl"]!, path: path, headers: headers)
+    }
+
     /// POST /projects/{projectId}/db/reset
     public func postProjectsByProjectIdDbReset(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdDbReset"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/direct-access/disable
+    public func postProjectsByProjectIdDirectAccessDisable(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDirectAccessDisable"]!, path: path, headers: headers)
+    }
+
+    /// POST /projects/{projectId}/direct-access/enable
+    public func postProjectsByProjectIdDirectAccessEnable(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDirectAccessEnable"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/direct-access/rotate-password
+    public func postProjectsByProjectIdDirectAccessRotatePassword(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDirectAccessRotatePassword"]!, path: path, headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/bulkWrite
+    public func postProjectsByProjectIdDocumentsByCollectionBulkWrite(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionBulkWrite"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/count
+    public func postProjectsByProjectIdDocumentsByCollectionCount(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionCount"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/deleteMany
+    public func postProjectsByProjectIdDocumentsByCollectionDeleteMany(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionDeleteMany"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/deleteOne
+    public func postProjectsByProjectIdDocumentsByCollectionDeleteOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionDeleteOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/find
+    public func postProjectsByProjectIdDocumentsByCollectionFind(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionFind"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/findOne
+    public func postProjectsByProjectIdDocumentsByCollectionFindOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionFindOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/findOneAndDelete
+    public func postProjectsByProjectIdDocumentsByCollectionFindOneAndDelete(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionFindOneAndDelete"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/findOneAndReplace
+    public func postProjectsByProjectIdDocumentsByCollectionFindOneAndReplace(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionFindOneAndReplace"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/findOneAndUpdate
+    public func postProjectsByProjectIdDocumentsByCollectionFindOneAndUpdate(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionFindOneAndUpdate"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/indexes
+    public func postProjectsByProjectIdDocumentsByCollectionIndexes(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionIndexes"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/insertMany
+    public func postProjectsByProjectIdDocumentsByCollectionInsertMany(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionInsertMany"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/insertOne
+    public func postProjectsByProjectIdDocumentsByCollectionInsertOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionInsertOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/replaceOne
+    public func postProjectsByProjectIdDocumentsByCollectionReplaceOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionReplaceOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/updateMany
+    public func postProjectsByProjectIdDocumentsByCollectionUpdateMany(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionUpdateMany"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/{collection}/updateOne
+    public func postProjectsByProjectIdDocumentsByCollectionUpdateOne(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsByCollectionUpdateOne"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/collections
+    public func postProjectsByProjectIdDocumentsCollections(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsCollections"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/collections/{name}/rename
+    public func postProjectsByProjectIdDocumentsCollectionsByNameRename(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsCollectionsByNameRename"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/documents/rules
+    public func postProjectsByProjectIdDocumentsRules(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdDocumentsRules"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
     /// POST /projects/{projectId}/env-vars
@@ -4234,11 +4952,6 @@ extension OperationsClient {
         try await callJSON(Self.all["postProjectsByProjectIdGithubBranch"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// POST /projects/{projectId}/github/connect
-    public func postProjectsByProjectIdGithubConnect(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postProjectsByProjectIdGithubConnect"]!, path: path, body: body.map(OperationBody.json), headers: headers)
-    }
-
     /// POST /projects/{projectId}/github/pull
     public func postProjectsByProjectIdGithubPull(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdGithubPull"]!, path: path, body: body.map(OperationBody.json), headers: headers)
@@ -4247,6 +4960,11 @@ extension OperationsClient {
     /// POST /projects/{projectId}/github/push
     public func postProjectsByProjectIdGithubPush(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdGithubPush"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/github/reuse
+    public func postProjectsByProjectIdGithubReuse(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdGithubReuse"]!, path: path, headers: headers)
     }
 
     /// POST /projects/{projectId}/infrastructure/{instanceId}/migrate-now
@@ -4340,8 +5058,8 @@ extension OperationsClient {
     }
 
     /// POST /projects/{projectId}/settings/jwt/rotate
-    public func postProjectsByProjectIdSettingsJwtRotate(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["postProjectsByProjectIdSettingsJwtRotate"]!, path: path, headers: headers)
+    public func postProjectsByProjectIdSettingsJwtRotate(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdSettingsJwtRotate"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
     /// POST /projects/{projectId}/users
@@ -4357,6 +5075,11 @@ extension OperationsClient {
     /// POST /projects/{projectId}/users/{userId}/send-magic-link
     public func postProjectsByProjectIdUsersByUserIdSendMagicLink(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postProjectsByProjectIdUsersByUserIdSendMagicLink"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /projects/{projectId}/users/{userId}/send-password-reset
+    public func postProjectsByProjectIdUsersByUserIdSendPasswordReset(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postProjectsByProjectIdUsersByUserIdSendPasswordReset"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// POST /projects/{projectId}/users/{userId}/sessions/revoke-all
@@ -4382,6 +5105,11 @@ extension OperationsClient {
     /// POST /realtime/install
     public func postRealtimeInstall(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postRealtimeInstall"]!, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /realtime/publish
+    public func postRealtimePublish(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postRealtimePublish"]!, body: body.map(OperationBody.json), headers: headers)
     }
 
     /// POST /realtime/token
@@ -4499,6 +5227,11 @@ extension OperationsClient {
         try await callJSON(Self.all["postServicesByServiceIdRollback"]!, path: path, body: .json(body), headers: headers)
     }
 
+    /// POST /services/{serviceId}/start
+    public func postServicesByServiceIdStart(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postServicesByServiceIdStart"]!, path: path, headers: headers)
+    }
+
     /// POST /services/{serviceId}/stop
     public func postServicesByServiceIdStop(path: [String: String], headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postServicesByServiceIdStop"]!, path: path, headers: headers)
@@ -4559,6 +5292,11 @@ extension OperationsClient {
         try await callJSON(Self.all["postSsoOrgByOrgIdOutsideMembersBlockedByUserIdRestore"]!, path: path, headers: headers)
     }
 
+    /// POST /sso/security-contact/confirm
+    public func postSsoSecurityContactConfirm(body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postSsoSecurityContactConfirm"]!, body: body.map(OperationBody.json), headers: headers)
+    }
+
     /// POST /status/subscribe
     public func postStatusSubscribe(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postStatusSubscribe"]!, body: .json(body), headers: headers)
@@ -4582,6 +5320,11 @@ extension OperationsClient {
     /// POST /storage/buckets/{bucketId}/policies/simulate
     public func postStorageBucketsByBucketIdPoliciesSimulate(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postStorageBucketsByBucketIdPoliciesSimulate"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// POST /storage/delete-batch
+    public func postStorageDeleteBatch(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postStorageDeleteBatch"]!, body: .json(body), headers: headers)
     }
 
     /// POST /storage/download-url
@@ -4694,6 +5437,16 @@ extension OperationsClient {
         try await callJSON(Self.all["postUsersMeRequestAccountDelete"]!, headers: headers)
     }
 
+    /// POST /v1/analytics/{projectId}/embed-tokens
+    public func postV1AnalyticsByProjectIdEmbedTokens(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postV1AnalyticsByProjectIdEmbedTokens"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /v1/analytics/embed/data
+    public func postV1AnalyticsEmbedData(body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postV1AnalyticsEmbedData"]!, body: .json(body), headers: headers)
+    }
+
     /// POST /v1/data/{projectId}/{table}
     public func postV1DataByProjectIdByTable(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postV1DataByProjectIdByTable"]!, path: path, body: .json(body), headers: headers)
@@ -4709,14 +5462,24 @@ extension OperationsClient {
         try await callJSON(Self.all["postV1DataByProjectIdByTableQuery"]!, path: path, body: .json(body), headers: headers)
     }
 
+    /// POST /v1/data/{projectId}/_transaction
+    public func postV1DataByProjectIdTransaction(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postV1DataByProjectIdTransaction"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// POST /v1/graphql/{projectId}
+    public func postV1GraphqlByProjectId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["postV1GraphqlByProjectId"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// POST /webhooks/github
     public func postWebhooksGithub(query: [String: JSONValue] = [:], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["postWebhooksGithub"]!, query: query, body: body.map(OperationBody.json), headers: headers)
     }
 
-    /// PUT /ai/copilot/session/{sessionId}/editor-files
-    public func putAiCopilotSessionBySessionIdEditorFiles(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
-        try await callJSON(Self.all["putAiCopilotSessionBySessionIdEditorFiles"]!, path: path, body: .json(body), headers: headers)
+    /// PUT /ai/verament/session/{sessionId}/editor-files
+    public func putAiVeramentSessionBySessionIdEditorFiles(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["putAiVeramentSessionBySessionIdEditorFiles"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// PUT /alert-rules/{ruleId}
@@ -4754,6 +5517,11 @@ extension OperationsClient {
         try await callJSON(Self.all["putFunctionsByFunctionIdSource"]!, path: path, body: .json(body), headers: headers)
     }
 
+    /// PUT /functions/{functionId}/webhook
+    public func putFunctionsByFunctionIdWebhook(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["putFunctionsByFunctionIdWebhook"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// PUT /functions/secrets/{secretId}
     public func putFunctionsSecretsBySecretId(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["putFunctionsSecretsBySecretId"]!, path: path, body: .json(body), headers: headers)
@@ -4769,9 +5537,29 @@ extension OperationsClient {
         try await callJSON(Self.all["putMeEarlyWall"]!, body: .json(body), headers: headers)
     }
 
+    /// PUT /projects/{projectId}/analytics/dashboards/{dashboardId}/embed
+    public func putProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["putProjectsByProjectIdAnalyticsDashboardsByDashboardIdEmbed"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// PUT /projects/{projectId}/auth/email-sender
+    public func putProjectsByProjectIdAuthEmailSender(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["putProjectsByProjectIdAuthEmailSender"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// PUT /projects/{projectId}/auth/email-templates/{kind}
+    public func putProjectsByProjectIdAuthEmailTemplatesByKind(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["putProjectsByProjectIdAuthEmailTemplatesByKind"]!, path: path, body: .json(body), headers: headers)
+    }
+
     /// PUT /projects/{projectId}/auth/oauth-apps/{provider}
     public func putProjectsByProjectIdAuthOauthAppsByProvider(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["putProjectsByProjectIdAuthOauthAppsByProvider"]!, path: path, body: .json(body), headers: headers)
+    }
+
+    /// PUT /projects/{projectId}/direct-access/allowlist
+    public func putProjectsByProjectIdDirectAccessAllowlist(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["putProjectsByProjectIdDirectAccessAllowlist"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
     /// PUT /projects/{projectId}/environments/promotion-order
@@ -4789,6 +5577,11 @@ extension OperationsClient {
         try await callJSON(Self.all["putProjectsByProjectIdGettingStartedHidden"]!, path: path, body: body.map(OperationBody.json), headers: headers)
     }
 
+    /// PUT /projects/{projectId}/hosting/database-access
+    public func putProjectsByProjectIdHostingDatabaseAccess(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["putProjectsByProjectIdHostingDatabaseAccess"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
     /// PUT /projects/{projectId}/members
     public func putProjectsByProjectIdMembers(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["putProjectsByProjectIdMembers"]!, path: path, body: .json(body), headers: headers)
@@ -4797,6 +5590,11 @@ extension OperationsClient {
     /// PUT /projects/{projectId}/members/{userId}
     public func putProjectsByProjectIdMembersByUserId(path: [String: String], body: JSONValue? = nil, headers: [String: String] = [:]) async throws -> JSONValue {
         try await callJSON(Self.all["putProjectsByProjectIdMembersByUserId"]!, path: path, body: body.map(OperationBody.json), headers: headers)
+    }
+
+    /// PUT /projects/{projectId}/verament/automation-ceiling
+    public func putProjectsByProjectIdVeramentAutomationCeiling(path: [String: String], body: JSONValue, headers: [String: String] = [:]) async throws -> JSONValue {
+        try await callJSON(Self.all["putProjectsByProjectIdVeramentAutomationCeiling"]!, path: path, body: .json(body), headers: headers)
     }
 
     /// PUT /sso/org/{orgId}/connections/{connectionId}/break-glass

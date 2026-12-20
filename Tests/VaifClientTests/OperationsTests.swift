@@ -47,10 +47,10 @@ import Testing
     }
 
     @Test func theTableIsCompleteAndConsistent() {
-        // 943 operations in the API's OpenAPI document: 775 generated, 168 not.
+        // 1071 operations in the API's OpenAPI document: 909 generated, 162 not.
         #expect(OperationsClient.all.count == OperationsClient.generatedCount)
-        #expect(OperationsClient.generatedCount == 775)
-        #expect(OperationsClient.ungenerated.count == 168)
+        #expect(OperationsClient.generatedCount == 909)
+        #expect(OperationsClient.ungenerated.count == 162)
         for (name, op) in OperationsClient.all {
             #expect(name.hasPrefix(op.method.lowercased()), "\(name)")
             let placeholders = op.path.split(separator: "{").dropFirst().compactMap { $0.split(separator: "}").first.map(String.init) }
@@ -85,26 +85,9 @@ import Testing
     /// The platform-staff operations outside those paths. The API answers
     /// each only for VAIF platform staff, so the package has no method for them.
     private static let staffOnlyOutsideAdmin: Set<String> = [
-        "DELETE /docs/api-endpoints/{id}",
-        "DELETE /docs/changelog/{id}",
-        "DELETE /docs/examples/{id}",
-        "DELETE /docs/sdk-examples/{id}",
-        "DELETE /docs/sdks/{id}",
-        "DELETE /docs/v2/pages/{id}",
         "DELETE /flags/{key}",
-        "GET /ai/copilot/stats",
+        "GET /ai/verament/stats",
         "GET /flags",
-        "PATCH /docs/api-endpoints/{id}",
-        "PATCH /docs/changelog/{id}",
-        "PATCH /docs/examples/{id}",
-        "PATCH /docs/sdks/{id}",
-        "PATCH /docs/v2/pages/{id}",
-        "POST /docs/api-endpoints",
-        "POST /docs/changelog",
-        "POST /docs/examples",
-        "POST /docs/sdk-examples",
-        "POST /docs/sdks",
-        "POST /docs/v2/pages",
         "POST /enterprise/contracts",
         "POST /enterprise/contracts/{contractId}/invoice",
         "POST /enterprise/invoices/{invoiceId}/paid",
@@ -118,12 +101,12 @@ import Testing
     }
 
     @Test func noMethodCallsAPlatformStaffRoute() throws {
-        #expect(Self.staffOnlyOutsideAdmin.count == 26)
+        #expect(Self.staffOnlyOutsideAdmin.count == 9)
         for (name, op) in OperationsClient.all {
             #expect(!Self.isStaffOnly(op.method, op.path), "\(name) calls \(op.method) \(op.path)")
         }
         let staff = OperationsClient.ungenerated.filter { $0.value == "platform staff only" }
-        #expect(staff.count == 134)
+        #expect(staff.count == 117)
         for (route, reason) in OperationsClient.ungenerated {
             let parts = route.split(separator: " ", maxSplits: 1).map(String.init)
             #expect(Self.isStaffOnly(parts[0], parts[1]) == (reason == "platform staff only"), "\(route): \(reason)")

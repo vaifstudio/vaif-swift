@@ -13,8 +13,8 @@ public actor AuthClient {
     /// Refresh this many seconds before the access token expires.
     static let refreshLeeway: TimeInterval = 30
 
-    private let transport: Transport
-    private let projectId: String?
+    let transport: Transport
+    let projectId: String?
     private var current: Session?
     private var refreshTask: Task<Session, Error>?
     private var observers: [UUID: AsyncStream<AuthStateChange>.Continuation] = [:]
@@ -30,13 +30,32 @@ public actor AuthClient {
     /// and `signOut` throws when the stored session could not be deleted.
     /// Refreshes never throw because of the store.
     public private(set) var sessionStoreError: VaifError?
+    /// Where magic-link verifiers wait for their link; nil for a client
+    /// without `projectId`.
+    nonisolated let magicLinkStore: (any MagicLinkStore)?
+    /// Magic-link exchanges in flight, by flow, code and target (the URL
+    /// before its query and fragment): one link delivered twice makes one
+    /// request. Only a checked link is listed, and an exchange leaves the
+    /// list before it finishes.
+    var magicExchanges: [String: Task<MagicLinkResult, Error>] = [:]
+    /// The order this client sent its pending links in, by flow: links sent
+    /// in the same millisecond, or after the clock moved back, keep it.
+    var magicLinkOrder: [String: UInt64] = [:]
+    var magicLinkCount: UInt64 = 0
+    /// The wall clock magic links are dated and checked against.
+    var magicClock: @Sendable () -> Date = { Date() }
+
+    /// Replaces the magic-link clock (tests only).
+    func useMagicClock(_ clock: @escaping @Sendable () -> Date) { magicClock = clock }
 
     /// Throws a `.storage` error when `session` cannot be saved and the
     /// store still holds a different session, as `setSession` does.
-    init(transport: Transport, projectId: String?, session: Session?, store: (any SessionStore)? = nil) throws {
+    init(transport: Transport, projectId: String?, session: Session?, store: (any SessionStore)? = nil,
+         magicLinkStore: (any MagicLinkStore)? = nil) throws {
         self.transport = transport
         self.projectId = projectId
         self.store = store
+        self.magicLinkStore = magicLinkStore
         var initial = session
         var storeError: VaifError?
         if let store {
@@ -93,7 +112,7 @@ public actor AuthClient {
 
     /// Makes `session` current and tells observers, then throws when the
     /// store still holds an older session that the next launch would restore.
-    private func signedIn(_ session: Session) throws {
+    func signedIn(_ session: Session) throws {
         if let stale = update(session, .signedIn) { throw stale }
     }
 
@@ -169,7 +188,7 @@ public actor AuthClient {
         }
     }
 
-    private func path(_ suffix: String) -> String {
+    func path(_ suffix: String) -> String {
         let prefix = projectId.map { "/projects/\(Transport.escape($0))/auth" } ?? "/auth"
         return "\(prefix)/\(suffix)"
     }
@@ -322,7 +341,8 @@ public actor AuthClient {
         _ = try await transport.send(try .json("POST", path("forgot-password"), ["email": JSONValue.string(email)]))
     }
 
-    /// Set a new password with the token from the reset email.
+    /// Set a new password, as VAIF's reset page does. The emailed link opens that page, not the app, so this is
+    /// only for an app where the user pastes in the token from the emailed link; most apps never call it.
     public func resetPassword(token: String, newPassword: String) async throws {
         let body: [String: JSONValue] = ["token": .string(token), "password": .string(newPassword)]
         _ = try await transport.send(try .json("POST", path("reset-password"), body))
@@ -351,14 +371,32 @@ public actor AuthClient {
         return try await sendAuthorized(request, transport: transport, auth: self, requireSession: true).decode(BackupPayload.self).backupCodes
     }
 
-    private static func validateVerifier(_ verifier: String) throws {
-        guard (43...128).contains(verifier.utf8.count), verifier.unicodeScalars.allSatisfy({
+    /// RFC 7636: 43-128 characters of A-Z, a-z, 0-9, '-', '.', '_' and '~'.
+    static func isVerifier(_ verifier: String) -> Bool {
+        (43...128).contains(verifier.utf8.count) && verifier.unicodeScalars.allSatisfy({
             $0.isASCII && (CharacterSet.alphanumerics.contains($0) || "-._~".unicodeScalars.contains($0))
-        }) else { throw VaifError.invalidArgument("codeVerifier must be 43-128 characters of A-Z, a-z, 0-9, '-', '.', '_' or '~'") }
+        })
     }
 
-    private static func urlSafe(_ data: Data) -> String {
+    static func validateVerifier(_ verifier: String) throws {
+        guard isVerifier(verifier) else {
+            throw VaifError.invalidArgument("codeVerifier must be 43-128 characters of A-Z, a-z, 0-9, '-', '.', '_' or '~'")
+        }
+    }
+
+    static func urlSafe(_ data: Data) -> String {
         data.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+    }
+
+    /// `byteCount` bytes from the system's cryptographically secure random
+    /// source, base64url without padding.
+    static func randomURLSafe(byteCount: Int) -> String {
+        urlSafe(SymmetricKey(size: SymmetricKeySize(bitCount: byteCount * 8)).withUnsafeBytes { Data($0) })
+    }
+
+    /// The PKCE S256 challenge: base64url(SHA-256(verifier)), unpadded.
+    static func s256Challenge(_ verifier: String) -> String {
+        urlSafe(Data(SHA256.hash(data: Data(verifier.utf8))))
     }
 
     /// Obtain a provider consent URL. Retain state and verifier securely for
@@ -371,11 +409,11 @@ public actor AuthClient {
             throw VaifError.invalidArgument("OAuth requires google or github and an absolute redirectURL on the project's redirect allowlist")
         }
         // SymmetricKey uses the system's cryptographically secure random source.
-        let verifier = codeVerifier ?? Self.urlSafe(SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) })
+        let verifier = codeVerifier ?? Self.randomURLSafe(byteCount: 32)
         try Self.validateVerifier(verifier)
-        let state = state ?? Self.urlSafe(SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) })
+        let state = state ?? Self.randomURLSafe(byteCount: 32)
         guard !state.isEmpty else { throw VaifError.invalidArgument("state must not be empty") }
-        let challenge = Self.urlSafe(Data(SHA256.hash(data: Data(verifier.utf8))))
+        let challenge = Self.s256Challenge(verifier)
         let body = ["redirectUrl": redirectURL, "codeChallenge": challenge, "codeChallengeMethod": "S256", "state": state]
         let response = try await transport.send(try .json("POST", path("oauth/\(Transport.escape(provider))/start"), body))
         struct Payload: Decodable { let url: String; let expiresIn: Int? }
@@ -422,7 +460,7 @@ public actor AuthClient {
     /// The rotating refresh token: from `Set-Cookie` (the API's default, an
     /// HttpOnly cookie a native client reads here and sends back), or from the
     /// body when the API answers in body mode.
-    private func refreshToken(from response: HTTPResponse, payload: TokenPayload) -> String? {
+    func refreshToken(from response: HTTPResponse, payload: TokenPayload) -> String? {
         if let cookie = Self.refreshToken(from: response, name: refreshCookieName) { return cookie }
         if let body = payload.refreshToken, !body.isEmpty { return body }
         return nil

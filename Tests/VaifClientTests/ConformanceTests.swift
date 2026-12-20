@@ -105,7 +105,7 @@ struct SharedAdapter {
             // Bucket routes need a console account; the bucket is named, and resolved to its ID.
             let result = try await fixture.actors["console"]!.storage.list(bucket: fixture.bucketName)
             return ["files": .array(result.files.map { ["key": .string($0.key)] })]
-        case "invokeFunction": return try await client.functions.invoke(text("name"), body: [:]).json()
+        case "invokeFunction": return try await client.functions.invoke(text("name"), body: args["body"] ?? [:]).json()
         case "realtimeRoundTrip":
             let sub = try await client.realtime.subscribe(table: fixture.table)
             do {
@@ -183,7 +183,13 @@ final class ConformanceServer: @unchecked Sendable {
             return .json(200, ["ok": true, "buckets": [["id": "0f8fad5b-d9cb-469f-a165-70867728950e", "name": "test"]]])
         }
         if request.path == "/buckets/0f8fad5b-d9cb-469f-a165-70867728950e/files" { return .json(200, ["files": [["key": .string(key), "size": .integer(bytes.count)]]]) }
-        if request.path.contains("/functions/") { return .json(200, ["message": "Hello from VAIF Functions!"]) }
+        if request.path.contains("/functions/") {
+            // As the invoke route does: a body is the envelope only when it has
+            // `method` or `path`; the starter function echoes what it received.
+            let sent = request.json ?? [:]
+            let received: JSONValue = sent["method"] != nil || sent["path"] != nil ? (sent["body"] ?? .null) : sent
+            return .json(200, ["message": "Hello from VAIF Functions!", "received": received])
+        }
         return .status(404)
     }
 }

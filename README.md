@@ -1,7 +1,7 @@
 # VaifClient for Swift
 
 <!-- BEGIN GENERATED SDK STATUS: notice:swift -->
-> `VaifClient` 1.0.0 is the version in this repository and has not been tagged yet. The hosted API (`https://api.vaif.studio`) and console are not available yet.
+> `VaifClient` is published on GitHub (1.0.0). The hosted API (`https://api.vaif.studio`) and console are not available yet.
 <!-- END GENERATED SDK STATUS: notice:swift -->
 
 `VaifClient` is the Swift SDK for the [VAIF Studio](https://vaif.studio) API:
@@ -37,13 +37,14 @@ database changes and every typed API operation, for apps on Apple platforms.
 
 Each release is a version tag on this repository; see
 [tags](https://github.com/vaifstudio/vaif-swift/tags) for the versions
-available. 1.0.0 is the first supported release. Until it is tagged, add the
-package from the `main` branch, with the `VaifClient` product, in
-`Package.swift`:
+available. 1.0.0 is the first supported release.
+
+<!-- BEGIN GENERATED SDK STATUS: install:swift -->
+Add the package, with the `VaifClient` product, in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/vaifstudio/vaif-swift.git", branch: "main"),
+    .package(url: "https://github.com/vaifstudio/vaif-swift.git", from: "1.0.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -53,12 +54,9 @@ targets: [
 ```
 
 In Xcode, choose File > Add Package Dependencies, enter
-`https://github.com/vaifstudio/vaif-swift.git`, and select "Branch" with
-`main`.
-
-The version rule in [Versioning](#versioning) applies once 1.0.0 is tagged:
-then use `from: "1.0.0"` in `Package.swift`, or "Up to Next Major Version" from
-1.0.0 in Xcode.
+`https://github.com/vaifstudio/vaif-swift.git`, and select "Up to Next Major
+Version" from 1.0.0. The version rule is in [Versioning](#versioning).
+<!-- END GENERATED SDK STATUS: install:swift -->
 
 ## Quick start
 
@@ -90,7 +88,9 @@ Create one `VaifClient` per project and share it. It is `Sendable`, and its
 
 Every API request carries the project's API key in the `x-vaif-key` header. Use a
 `vk_pub_` key in apps. `vk_srv_` keys bypass row-level security and must never
-ship in an app. Once a user signs in, requests also carry their access token
+ship in an app. A server sign-in key (`vk_sgn_`) is refused: the API trusts the
+end user's address it names, so it belongs on your server, with the VAIF Go,
+Python, Java or C# SDK. Once a user signs in, requests also carry their access token
 as a bearer token, and row-level security applies to that user.
 
 ### Client options
@@ -111,7 +111,7 @@ let vaif = try VaifClient(
 | Parameter | Default | Description |
 |---|---|---|
 | `projectId` | `nil` | The project's ID. Leave it out only for a VAIF Studio account client (see [Accounts and projects](#accounts-and-projects)). |
-| `apiKey` | required | The project API key, sent as `x-vaif-key`. |
+| `apiKey` | required | The project API key, sent as `x-vaif-key`. A server sign-in key (`vk_sgn_`) is refused. |
 | `baseURL` | `https://api.vaif.studio` | The API origin. It must use https, except for `localhost`, `127.0.0.1` and `::1`. |
 | `timeout` | `30` | The limit for each HTTP attempt, in seconds. |
 | `retry` | `.default` | The retry policy for transient failures. `.none` disables retries. |
@@ -121,7 +121,8 @@ let vaif = try VaifClient(
 | `urlSession` | `.shared` | The `URLSession` used for HTTP and WebSocket traffic. The SDK does not use its cookie storage. |
 
 The initializer throws `VaifError` with kind `invalidArgument` for an empty
-`projectId` or `apiKey`, a `timeout` that is not a positive, finite number of
+`projectId` or `apiKey`, a server sign-in key (`vk_sgn_`, never repeated in the
+error), a `timeout` that is not a positive, finite number of
 seconds, a cleartext `baseURL`, or a `KeychainSessionStore` made for another
 origin or project. It throws a `storage` error when `session` cannot be saved
 and an older stored session cannot be deleted (see
@@ -247,9 +248,16 @@ case .mfaRequired(let challengeToken):
 
 let user = try await vaif.auth.getUser()
 try await vaif.auth.requestPasswordReset(email: "ada@example.com")
-try await vaif.auth.resetPassword(token: tokenFromEmail, newPassword: "a new strong password")
 try await vaif.auth.signOut()
 ```
+
+`requestPasswordReset(email:)` succeeds whether or not the address has an
+account. VAIF sends the email with your project's name, from
+VAIF's sender or from your own email server if you set one up in the console. The link in the email opens a page on VAIF, where the user
+chooses a new password. Your app never receives the link's token.
+`resetPassword(token:newPassword:)` does what that page does. It is only for an
+app where the user pastes in the token from the emailed link; most apps never
+call it.
 
 `signOut()` clears the session locally, then revokes it on the server. It
 sends the refresh token with the request, so the server revokes the session
@@ -268,7 +276,7 @@ try await vaif.auth.disableMFA(code: totpOrBackupCode)
 ### Sign in with Google or GitHub
 
 ```swift
-let start = try await vaif.auth.getOAuthSignInURL(provider: "google", redirectURL: "myapp://callback")
+let start = try await vaif.auth.getOAuthSignInURL(provider: "google", redirectURL: "com.example.app://callback")
 // Keep start.state and start.codeVerifier, and open start.url with
 // ASWebAuthenticationSession. When the callback arrives, confirm that its
 // state equals start.state, then exchange the code:
@@ -277,7 +285,120 @@ let result = try await vaif.auth.exchangeOAuthCode(code: callbackCode, codeVerif
 
 The flow uses PKCE (S256), with a verifier and state from the system's secure
 random source. The redirect URL must be on the project's list of redirect
-URLs. `exchangeOAuthCode` returns a `SignInResult`, like `signIn`.
+URLs, exactly: a universal link, or your app's own reverse-DNS scheme such as
+`com.example.app://callback`. The API refuses other custom schemes, such as
+`myapp://`. `exchangeOAuthCode` returns a `SignInResult`, like `signIn`.
+
+### Magic links
+
+A magic link signs the user in only in the app that asked for it, on that
+device. `sendMagicLink` keeps a one-time key (the PKCE verifier) in the
+Keychain and sends only its SHA-256 challenge. The email's link opens your app
+with a one-time code in the URL fragment, and `exchangeMagicLink` exchanges
+the code together with the key. A link opened on any other device signs no
+one in, and no VAIF link carries an access or refresh token.
+
+```swift
+let start = try await vaif.auth.sendMagicLink(email: "ada@example.com",
+                                              redirectURL: "https://app.example.com/auth/magic")
+print("Check your email. The link works for", start.expiresIn / 60, "minutes.")
+
+// SwiftUI: .onOpenURL { url in ... }. UIKit: the NSUserActivity's
+// webpageURL in scene(_:continue:), or the URL in scene(_:openURLContexts:).
+func handleIncoming(_ url: URL) async {
+    do {
+        switch try await vaif.auth.exchangeMagicLink(url) {
+        case nil:
+            break // not a magic link
+        case .session(let session)?:
+            print("signed in as", session.user?.email ?? "")
+        case .mfaRequired(let challengeToken)?:
+            try await vaif.auth.verifyMFA(challengeToken: challengeToken, code: totpCode)
+        case .continueInBrowser(let page)?:
+            // Sent from the VAIF console: open the "Continue as <email>?" page
+            // in the system browser, which holds the cookie the email's link set.
+            await UIApplication.shared.open(page)
+        }
+    } catch let error as VaifError where error.isMagicLinkOtherDevice {
+        // Show MagicLink.otherDeviceMessage as the heading, MagicLink.otherDeviceBody
+        // below it, and a MagicLink.otherDeviceAction button that sends a new link.
+        showOtherDeviceScreen(heading: MagicLink.otherDeviceMessage,
+                              body: MagicLink.otherDeviceBody,
+                              button: MagicLink.otherDeviceAction)
+    } catch {
+        // MAGIC_LINK_TOKEN_IN_URL, MAGIC_LINK_INVALID, INVALID_GRANT, a network error...
+    }
+}
+
+// The email also carries a 6-digit code, for a link opened on another device
+// or in a mail app's own browser. It needs no URL:
+let result = try await vaif.auth.verifyMagicLinkCode("123456")
+```
+
+- `redirectURL` is the link your app opens on. Use a universal link
+  (Associated Domains, `applinks:app.example.com`) whose path is a Redirect
+  URL of the project or lies under one; an entry without a path is not
+  accepted for magic links. Or use your app's reverse-DNS URL scheme, listed
+  exactly, such as `com.example.app://auth/magic`. Prefer the universal link: another app can
+  register the same URL scheme. `http`, a scheme that is not reverse-DNS
+  (`myapp://`), user information, a fragment or a `vaif_` query parameter
+  throws `INVALID_REDIRECT_URL` before any request. The scheme, and an https
+  host, are sent in lowercase.
+- The verifier is a generic-password Keychain item, readable only while the
+  device is unlocked, not synchronized to iCloud Keychain and not restored to
+  another device (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`), with the
+  service `studio.vaif.client.magic.<API origin>.<projectId>` and the flow id
+  as the account. On macOS this applies only with
+  `KeychainMagicLinkStore(projectId:baseURL:useDataProtectionKeychain: true)`,
+  which needs a signed app with a keychain-access-groups entitlement (without
+  it every send throws `STORAGE_UNAVAILABLE`). By default the item is in the
+  login keychain, as the session is: not synchronized and readable while that
+  keychain is unlocked, but not bound to the Mac, so a backup or Migration
+  Assistant copy of the keychain carries it to another Mac. It lives 15 minutes
+  (`MagicLink.lifetime`), at most 5 are kept per project
+  (`MagicLink.maxPending`), and expired ones are deleted on every send and
+  exchange. Pass `magicLinkStore: MemoryMagicLinkStore()` to `VaifClient` to
+  keep verifiers in memory only, or your own `MagicLinkStore`.
+- When the store cannot save the verifier (the device is locked, or on macOS
+  the data protection keychain is used without the entitlement it needs),
+  `sendMagicLink` throws `STORAGE_UNAVAILABLE` (kind `storage`) before any
+  request, so no email is sent. The message is the same for every store
+  (`MagicLink.storageUnavailableMessage`); `details["storeCode"]` holds the
+  store's own code, such as `KEYCHAIN_-25308`. What a failed save wrote is
+  removed when the store allows it; an entry the store cannot remove stays
+  listed, and a later send or callback deletes it once it has expired.
+- `exchangeMagicLink` reads the URL's fragment only, never its query. The
+  URL's scheme, host, port and path must equal the `redirectURL` you sent,
+  character for character: a trailing slash, a longer path or a different
+  case is refused. The verifier is deleted once the API has accepted or
+  refused the code, and kept after a network failure, a 429 or a 5xx, so the
+  same link can be opened again. One link delivered twice at once makes one
+  request. Pass it only the URLs your magic-link route receives.
+- `MAGIC_LINK_OTHER_DEVICE` means this app holds no live verifier for the
+  link: it was asked for elsewhere, it expired, it was already used, or the
+  URL differs from the `redirectURL`. No request is made and the current
+  session is kept. The message names no address and no account. The screen
+  to show is exported word for word, the same as in the other VAIF SDKs:
+  `MagicLink.otherDeviceMessage` (heading, "Open this link on the device
+  where you asked for it"), `MagicLink.otherDeviceBody` (text, "This sign-in
+  link only works in the browser where you asked for it. Open the email there
+  and select the link again, or ask for a new link in this browser. If you
+  did not ask for a link, close this page: no one was signed in.") and
+  `MagicLink.otherDeviceAction` (button, "Ask for a new link").
+- A URL that carries an access, refresh or ID token or an MFA challenge throws
+  `MAGIC_LINK_TOKEN_IN_URL` without a request: VAIF links never carry one, so
+  someone else made it. The error does not repeat the token. Never pass a
+  token from a URL to `setSession`.
+- `verifyMagicLinkCode` sends the code with the verifier of this app's newest
+  live link (or `flowId:`). A wrong code keeps the verifier, so the person can
+  type the code again; the API retires the code after 5 wrong tries.
+- Console-sent links return to the project's web callback, so they reach the
+  app only through a universal link. The `continueInBrowser` page must open
+  in the system browser (`UIApplication.shared.open(_:)`, or an
+  `ASWebAuthenticationSession` with `prefersEphemeralWebBrowserSession`
+  false). After the person confirms, the browser returns to your link with a
+  new code: pass that URL to `exchangeMagicLink`. If the browser that opens
+  the page lacks the email link's cookie, the page says the link expired.
 
 ### Accounts and projects
 
@@ -440,7 +561,7 @@ throws a `network` error.
 
 `vaif.operations` has one method for each operation in the VAIF Studio API's
 OpenAPI document that has a typed success response, except the operations
-the API answers only for VAIF platform staff: 775 in this version
+the API answers only for VAIF platform staff: 909 in this version
 (`OperationsClient.generatedCount`). Path parameters are strings; query
 values, request bodies and JSON responses are `JSONValue`. Binary and
 server-sent-event responses are returned as `FunctionResponse`.
@@ -451,13 +572,13 @@ let rows = try await vaif.operations.getV1DataByProjectIdByTable(
     path: ["projectId": "YOUR_PROJECT_ID", "table": "todos"], query: ["limit": 20])
 ```
 
-The other 168 operations are listed, with the reason, in
-`OperationsClient.ungenerated`: those without a typed contract, and the 134
+The other 162 operations are listed, with the reason, in
+`OperationsClient.ungenerated`: those without a typed contract, and the 117
 staff-only operations, listed as `platform staff only`. The staff-only
 operations are every operation under `/admin/*` and `/auth/impersonate/*`,
 and those outside them: feature flags (`/flags`), enterprise contract and
-invoice writes, Verament usage statistics (`GET /ai/copilot/stats`) and
-documentation edits under `/docs`. Authentication, retries and errors work as for
+invoice writes and Verament usage statistics (`GET /ai/verament/stats`).
+Authentication, retries and errors work as for
 the rest of the client. The files in `Sources/VaifClient/Generated/` are
 generated; do not edit them by hand.
 
@@ -489,7 +610,7 @@ do {
 | `status` | The HTTP status, or `nil` when no response was received. |
 | `code` | A machine-readable code from the API (for example `INVALID_CREDENTIALS`) or from the SDK (below). |
 | `message` | A description of the failure. |
-| `details` | Additional details from the API, if any. |
+| `details` | Additional details from the API, if any. For `STORAGE_UNAVAILABLE`, `["storeCode": ...]` with the store's own code when it gave one. |
 | `requestId` | The API's request ID; include it when you contact support. |
 | `retryAfter` | For `rateLimited`, the server's `Retry-After` value in seconds. |
 | `body` | The decoded response body. For a function call, the function's response. |
@@ -498,7 +619,7 @@ do {
 | Kind | Raised for |
 |---|---|
 | `validation` | HTTP 400 or 422. |
-| `auth` | HTTP 401 or 403, or a call that needs a signed-in user when there is none. |
+| `auth` | HTTP 401 or 403, a call that needs a signed-in user when there is none, or a magic link this app cannot finish. |
 | `notFound` | HTTP 404. |
 | `conflict` | HTTP 409. |
 | `rateLimited` | HTTP 429. |
@@ -508,7 +629,7 @@ do {
 | `timeout` | An attempt that took longer than `timeout`. |
 | `invalidArgument` | An argument rejected before any request was sent. |
 | `badResponse` | A response, value or realtime frame that could not be decoded as expected. |
-| `storage` | A session store failure. |
+| `storage` | A session store or magic-link store failure. |
 
 Codes set by the SDK:
 
@@ -518,6 +639,11 @@ Codes set by the SDK:
 | `NO_REFRESH_TOKEN` | `auth` | The session must be refreshed but has no refresh token. Sign in again. |
 | `CONSOLE_ONLY` | `invalidArgument` | `signUp` or `requestPasswordReset` on a client without `projectId`. |
 | `PROJECT_ID_REQUIRED` | `invalidArgument` | A project call on a client without `projectId`. |
+| `INVALID_REDIRECT_URL` | `invalidArgument` | `sendMagicLink`'s `redirectURL` cannot bring the link back to the app (see [Magic links](#magic-links)). |
+| `MAGIC_LINK_OTHER_DEVICE` | `auth` | This app holds no live verifier for the magic link or 6-digit code (`error.isMagicLinkOtherDevice`). |
+| `MAGIC_LINK_INVALID` | `auth` | The URL's fragment is not a complete magic link. |
+| `MAGIC_LINK_TOKEN_IN_URL` | `auth` | The URL carries a sign-in token; it was ignored. |
+| `STORAGE_UNAVAILABLE` | `storage` | The magic-link store could not save a new link's verifier, so no request was made and nothing was sent (`MagicLink.storageUnavailableMessage`). `details["storeCode"]` holds the store's code, such as `KEYCHAIN_-25308` while the device is locked. |
 | `BUCKET_NOT_FOUND` | `notFound` | `list` or `delete` named a bucket the project does not have. |
 | `INSECURE_REDIRECT` | `request` | The response redirected to another origin in a way the SDK does not follow (see [Redirects](#redirects)). |
 | `INSECURE_STORAGE_URL` | `badResponse` | The API returned a signed or upload URL that is not https. |
@@ -531,7 +657,7 @@ Codes set by the SDK:
 | `REALTIME_RATE_LIMITED` | `rateLimited` | The server closed the socket: close code 4029. |
 | `REALTIME_CLOSED` | `network` | The socket closed for any other reason. |
 | `REALTIME_BAD_FRAME` | `badResponse` | The server sent a frame that is not JSON. |
-| `KEYCHAIN_<OSStatus>` | `storage` | The Keychain returned that `OSStatus`. |
+| `KEYCHAIN_<OSStatus>` | `storage` | The Keychain returned that `OSStatus` (`KeychainSessionStore`, or a `KeychainMagicLinkStore` you call yourself). A verifier the client cannot save is `STORAGE_UNAVAILABLE`. |
 | `SESSION_STORE_FAILED` | `storage` | A custom `SessionStore` threw an error that is not a `VaifError`. |
 
 ## Versioning

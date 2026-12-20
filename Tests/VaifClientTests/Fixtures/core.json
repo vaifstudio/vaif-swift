@@ -138,8 +138,14 @@
         {
           "op": "invokeFunction",
           "actor": "service",
-          "args": { "name": "hello_world" },
-          "expect": { "equals": { "message": "Hello from VAIF Functions!" } }
+          "args": { "name": "hello_world", "body": { "greeting": "hi" } },
+          "expect": { "equals": { "message": "Hello from VAIF Functions!", "received.greeting": "hi" } }
+        },
+        {
+          "op": "invokeFunction",
+          "actor": "service",
+          "args": { "name": "hello_world", "body": { "path": "x", "method": "nope" } },
+          "expect": { "equals": { "message": "Hello from VAIF Functions!", "received.path": "x", "received.method": "nope" } }
         }
       ]
     },
